@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "file": "lab-implicit-debug.apk",
+  "package": "com.example.cwintent",
+  "version": 1,
+  "versionName": "1.0",
+  "split": "",
+  "sha256": "167650edc0af07211f1a59255a7901de744d2416e0a1935e4dad8713cb070fe9",
+  "date": "2026-12-28",
+  "permissions": [],
+  "broad": false,
+  "packages": [],
+  "providers": [],
+  "intents": [
+    {
+      "actions": [
+        "com.example.lab.TEST"
+      ],
+      "categories": [],
+      "data": []
+    }
+  ],
+  "exportedProviders": []
+}

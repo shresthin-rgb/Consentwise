@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ConsentWise</string>
+    <string name="demo_banner_text">On this device · Limited to apps Android shows ConsentWise. Visibility does not establish data access.</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_details">Details</string>
+    <string name="nav_graph">Graph</string>
+    <string name="nav_history">History</string>
+    <string name="btn_run_mock_scan">Refresh apps</string>
+    <string name="btn_compare_next_scan">Rescan selected app</string>
+    <string name="filter_all">All</string>
+    <string name="filter_outgoing">Outgoing</string>
+    <string name="filter_incoming">Incoming</string>
+    <string name="legend_text">Arrows show confirmed visibility. Weights 1 utility · 2 shopping/media · 3 social/chat · 4 finance/dating · 5 health</string>
+    <string name="history_empty">No comparable changes yet. Scan the same app twice.</string>
+</resources>

@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.example.lab'
+    compileSdk 34
+    defaultConfig {
+        minSdk 33
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    flavorDimensions 'scenario'
+    productFlavors {
+        explicitName { dimension 'scenario'; applicationId 'com.example.cwsource' }
+        implicit { dimension 'scenario'; applicationId 'com.example.cwintent' }
+        authority { dimension 'scenario'; applicationId 'com.example.cwprovider' }
+        baseline { dimension 'scenario'; applicationId 'com.example.cwbaseline' }
+        updated { dimension "scenario"; applicationId "com.example.cwbaseline"; versionCode 2; versionName "2.0" }
+        receiverApp { dimension 'scenario'; applicationId 'com.example.cwtarget' }
+    }
+}

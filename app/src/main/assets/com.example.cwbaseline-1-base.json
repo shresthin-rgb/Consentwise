@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "file": "lab-baseline-debug.apk",
+  "package": "com.example.cwbaseline",
+  "version": 1,
+  "versionName": "1.0",
+  "split": "",
+  "sha256": "25a16130b5c4d82c99ac666d8ec6111b26c290d077f0bc0152a99055ee432ed2",
+  "date": "2026-12-28",
+  "permissions": [],
+  "broad": false,
+  "packages": [],
+  "providers": [],
+  "intents": [],
+  "exportedProviders": []
+}

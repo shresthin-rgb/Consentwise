@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "file": "lab-authority-debug.apk",
+  "package": "com.example.cwprovider",
+  "version": 1,
+  "versionName": "1.0",
+  "split": "",
+  "sha256": "b7202c9a56f4f3ecf6b120fa0243a8f7362cd50e2105efcbba690460adbf95d0",
+  "date": "2026-12-28",
+  "permissions": [],
+  "broad": false,
+  "packages": [],
+  "providers": [
+    "com.example.cwtarget.empty"
+  ],
+  "intents": [],
+  "exportedProviders": []
+}
