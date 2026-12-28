@@ -1,0 +1,40 @@
+# ConsentWise 2.0
+
+ConsentWise reads Android app declarations on the phone and checks which installed packages can discover one another. It combines a Java 17 scanner, Android XML views, a Room database and optional WorkManager checks. Android 13 or newer is required.
+
+## First run
+
+1. Open ConsentWise. Wait for the first inventory to finish. The time depends on the number of visible apps and splits.
+2. Choose **Manifests → Installed apps** and tap a report. Check the version, read status, requested permissions, explicit package names, intent signatures and provider authorities. Tap **APK fingerprints** for full SHA-256 hashes on demand. The report itself fingerprints the combined readable manifest bytes.
+3. On the dashboard, search for an app and tap its row. Details shows the current permission flags and check results. Graph shows up to six peers and a complete scrollable list for the selected direction. An arrow means Android confirmed discoverability. Actual queries, data collection and transmission remain unknown.
+4. Open **History → App updates** to inspect detected package and declaration changes. **Saved scans** compares a selected app with an earlier scan in the same profile and Android API. Clearing local data removes reports, events and scans. Future checks can rebuild the index.
+5. **Manifests → Background checks and alerts** provides two independent options. Both start off. Enable checks for an approximately 12-hour schedule when the battery is not low. Enable alerts and grant notification permission for a generic local notification when comparable declarations change. Android may delay execution or silence notifications. Tap the notification to open the change log.
+
+## How it works
+
+- DeviceScanner uses the inventory Android exposes in the current profile, excluding ConsentWise. It requests no broad package visibility. Background-only packages, work profile apps and restricted packages can be missing.
+- ManifestIndex reads public base and split paths. BinaryManifest opens only AndroidManifest.xml in each ZIP, parses compiled UTF-8 and UTF-16 XML and validates the package name. No code from inspected apps is executed. Permission names, package queries, provider authorities and intent signatures are collected. This is a focused parser, not a full XML viewer. It does not resolve all resource references or infer whether an SDK-specific declaration applies.
+- Room schema 2 adds a manifest cache and a journal of the latest 200 events. Existing scan tables are retained. The cache uses version, install/update times and file paths to detect changes. It stores the last complete baseline separately so an inaccessible split cannot produce a false list of removed declarations. Partial and unavailable reports retry after an hour or when package metadata changes. Very large, unsupported or inaccessible manifests can be unavailable. A missing package is marked as no longer visible because removal and filtering can look identical.
+- Startup, foreground return, manual refresh and a runtime package receiver reconcile the inventory. Optional WorkManager checks run even when the screen is closed, subject to system scheduling. New and changed packages are parsed. Old snapshots stay dated. When an inventory refresh detects changes, the most recently scanned app is rechecked in both directions if still available. Select another app to refresh its graph. A permission toggle alone does not change a manifest. Rescan to read current grants.
+- Intelligence treats installer, package, intent, provider and broad visibility facts as possible explanations. Only Android canPackageQuery results create edges. Unknown and cancelled checks stay separate. Android 14+ supports batched outgoing checks. Results cover the inventoried sample only.
+- The experimental exposure ratio divides the sum of visible classified target weights by the sum for all resolved classified targets. Utilities have weight 1, shopping/media 2, social/chat 3, finance/dating 4 and health 5. Unclassified targets are excluded. Zero denominator means unavailable. This is not a probability of harm.
+- No internet permission, third-party APK copies, backend, root, accessibility service or emulator is required. WorkManager contributes scheduling permissions. Inventory and scan data are sensitive. Use an authorized test phone. Debug builds are intended for development.
+- **Example APK reports** contains only the three previously extracted metadata examples. They are separate from installed-app evidence. The optional Python 3.11 helper in tools uses SDK aapt for independent checks. It is not part of normal scanning.
+
+## Build
+
+Open the project root in Android Studio. Install SDK platform 34, Build Tools 34.0.0, Android platform tools and JDK 17. Use the included Gradle 8.7 wrapper and AGP 8.5.2. The first build downloads dependencies.
+
+On Windows PowerShell run
+
+    .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest :app:lintDebug :lab:assembleDebug
+
+On Linux and macOS use ./gradlew. The app is in app/build/outputs/apk/debug/app-debug.apk. A locally built APK may use a different signing key from the distributed debug build. Avoid uninstalling a build with history you want to keep.
+
+## Phone tests
+
+See [TESTING.md](TESTING.md) for a repeatable sample app update and the optional Android test suite. Source in this project builds the samples. Never publish signing keys, personal inventories or third-party application archives.
+
+## Attribution
+
+The Java/XML UI, shared models and repository design build on [PurbashaDass/ConsentWise](https://github.com/PurbashaDass/ConsentWise/tree/e5e96e23e93b52c8d9612625470c9a9c4c15c972). This version extends the original demo with device scanning, on-device manifest analysis, local update tracking and controlled test apps.
