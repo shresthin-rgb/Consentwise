@@ -24,3 +24,17 @@ local.properties
 *.sqlite
 .env
 .idea/
+
+__pycache__/
+*.pyc
+*.pem
+*.p12
+*.key
+*.db-*
+.env.*
+/deliverables/*
+!/deliverables/ConsentWise-debug.apk
+!/deliverables/ConsentWise-release-unsigned.apk
+!/deliverables/ConsentWise-lab.zip
+!/deliverables/ConsentWise-source.zip
+!/deliverables/SHA256SUMS.txt

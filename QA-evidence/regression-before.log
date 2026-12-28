@@ -1,0 +1,20 @@
+2026-12-28T15:27:48.4583596+05:30
+
+com.consentwise.app.manifest.InterruptedIndexTest:
+Error in resumeDoesNotInventInstallEvents(com.consentwise.app.manifest.InterruptedIndexTest):
+java.lang.AssertionError: False discovery on resume
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.consentwise.app.manifest.InterruptedIndexTest.resumeDoesNotInventInstallEvents(InterruptedIndexTest.java:32)
+
+
+Time: 0.117
+There was 1 failure:
+1) resumeDoesNotInventInstallEvents(com.consentwise.app.manifest.InterruptedIndexTest)
+java.lang.AssertionError: False discovery on resume
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.consentwise.app.manifest.InterruptedIndexTest.resumeDoesNotInventInstallEvents(InterruptedIndexTest.java:32)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1

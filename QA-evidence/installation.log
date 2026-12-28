@@ -1,0 +1,63 @@
+Target installed 5ef180fbfc1cd3856d49e554e1761860097d94fe809d52844cadbb3697df09e2
+2026-12-28T15:24:04.7334735+05:30 Installed lab-baseline-debug.apk c46ccede34a58977bb3a7aaa6429bb300efbd5ad95e808f58cdbba0841c5f0e7
+2026-12-28T15:24:12.2625371+05:30 Installed lab-explicitName-debug.apk a76c22ba90fabf2368f3a44ce4e91c99745f96635fe21468663ef9f7bebe0c7a
+2026-12-28T15:24:18.8796033+05:30 Installed lab-implicit-debug.apk e3d5929f5ed12f6ec667c6a21f2dba6a6eb26f9cc5b31c287478e88d7b832a72
+2026-12-28T15:24:24.0412067+05:30 Installed lab-authority-debug.apk 56378dff5dbbb141858eb7d0763745b1caa1ab190955bd827e39a8e6565e84e1
+2026-12-28T15:24:30.6911019+05:30 Installed app-debug.apk 2f6cba651983adb870d6244abb079c6e3b93cdadf22bc391839b02b5973556fd
+2026-12-28T15:24:36.7067943+05:30 Installed app-debug-androidTest.apk d280c4fafe4f3c4256310317b6dfff4ae192f41aeaae6dc2ce7762a118fa5055
+versionCode=1 minSdk=33 targetSdk=34
+lastUpdateTime=2026-12-28 15:24:04
+firstInstallTime=2026-12-28 15:24:04
+2026-12-28T15:27:40.6845448+05:30 Installed app-debug.apk 7febec62b8d7f07052d2970cae21bae240215ff7a09d137976791c41869e723b
+2026-12-28T15:27:48.4240522+05:30 Installed app-debug-androidTest.apk 2b696cf7d99d92573608b1081d64ab854c93d85ccab9b4579370ec7e1ed0041e
+versionCode=1 minSdk=33 targetSdk=34
+lastUpdateTime=2026-12-28 15:24:04
+firstInstallTime=2026-12-28 15:24:04
+2026-12-28T15:29:03.9972077+05:30 Installed app-debug.apk ab26edb7cad81efb152fefed457ee63bc5aa51201443bef82720f60e8aec8d11
+2026-12-28T15:29:09.0950727+05:30 Installed app-debug-androidTest.apk 17322e7e2824b947ebd3f5d64f47d49efda2970aad4fdfd57d11937e2535c3df
+versionCode=1 minSdk=33 targetSdk=34
+lastUpdateTime=2026-12-28 15:24:04
+firstInstallTime=2026-12-28 15:24:04
+2026-12-28T15:29:53.6334918+05:30 ConsentWise resumed
+2026-12-28T15:29:58.5413275+05:30 Installed lab-updated-debug.apk e092af14b97e462df3fe0660b062bbef61834c5e4979620bbb5c5a817f9b1f1e
+2026-12-28T15:29:59.7718218+05:30 ConsentWise resumed
+versionCode=2 minSdk=33 targetSdk=34
+lastUpdateTime=2026-12-28 15:29:58
+firstInstallTime=2026-12-28 15:24:04
+android.permission.CAMERA: granted=false
+2026-12-28T15:30:16.7671360+05:30 ConsentWise resumed
+versionCode=2 minSdk=33 targetSdk=34
+lastUpdateTime=2026-12-28 15:29:58
+firstInstallTime=2026-12-28 15:24:04
+android.permission.CAMERA: granted=false
+versionCode=2 minSdk=33 targetSdk=34
+lastUpdateTime=2026-12-28 15:29:58
+firstInstallTime=2026-12-28 15:24:04
+android.permission.CAMERA: granted=true
+versionCode=2 minSdk=33 targetSdk=34
+lastUpdateTime=2026-12-28 15:29:58
+firstInstallTime=2026-12-28 15:24:04
+2026-12-28T15:30:51.2018533+05:30 Installed lab-startupTest-debug.apk 572d22c37b917138e87f33a9d94dd8a00fced3957dbf8d19c02fe48734f8c577
+versionCode=3 minSdk=33 targetSdk=34
+lastUpdateTime=2026-12-28 15:30:51
+firstInstallTime=2026-12-28 15:24:04
+2026-12-28T15:30:52.4510687+05:30 no ConsentWise process after v3 install
+Starting: Intent { cmp=com.consentwise.app/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.consentwise.app/.ui.MainActivity
+TotalTime: 1426
+WaitTime: 1431
+Complete
+2026-12-28T15:32:09.7117504+05:30 Installed lab-workerTest-debug.apk 0899e49158a0081f4c76983adecd661f3c86f20bc3941f8fe49318bdb8be08d3
+versionCode=4 minSdk=33 targetSdk=34
+lastUpdateTime=2026-12-28 15:32:09
+firstInstallTime=2026-12-28 15:24:04
+android.permission.CAMERA: granted=false
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+versionCode=4 minSdk=33 targetSdk=34
+lastUpdateTime=2026-12-28 15:32:09
+firstInstallTime=2026-12-28 15:24:04
+android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+2026-12-28T15:34:21.0602534+05:30 Installed app-debug-androidTest.apk b9a8ad81068651d91ae3119f55043dfcfa241a85e5e1a17785a7d0607fc93fab
+2026-12-28T15:36:54.0338227+05:30 Installed app-debug-androidTest.apk b02fec7d09b6bd55096388415bcdb42bfea000814a976d7c183d17633249b37b

@@ -1,0 +1,24 @@
+2026-12-28T15:29:40.1206224+05:30
+
+com.consentwise.app.LabTest:
+Inventory=375 Room=375 scans=2
+
+LAB 1798451698637 {"schema":1,"version":1,"package":"com.example.cwsource","permissions":[],"packages":["com.example.cwtarget"],"providers":[],"intents":[],"sha256":"5e0ec49aa420d58006fa480d3bec29dcd6f9623b6ba88110284962ff80254439","missing":0,"parts":1,"broad":false}
+
+LAB 1798451697390 {"schema":1,"version":1,"package":"com.example.cwintent","permissions":[],"packages":[],"providers":[],"intents":[{"actions":["com.example.lab.TEST"],"categories":[],"data":[]}],"sha256":"1aabd8df9b7ba712dc22478ea70bb55609212aaf67c6446d31c1f609b148bfc5","missing":0,"parts":1,"broad":false}
+
+LAB 1798451691860 {"schema":1,"version":1,"package":"com.example.cwprovider","permissions":[],"packages":[],"providers":["com.example.cwtarget.empty"],"intents":[],"sha256":"dd75372011a6d94c51dca3340245b4ba72a5dddd8c588cb557fce41f3a48e5c7","missing":0,"parts":1,"broad":false}
+
+LAB 1798451698646 {"schema":1,"version":1,"package":"com.example.cwtarget","permissions":[],"packages":[],"providers":[],"intents":[],"sha256":"7439d165e7c7d8a41729e079bc45d96e1c1ee0e18cf79c70752a78e64edcd1bd","missing":0,"parts":1,"broad":false}
+
+LAB 1798451717129 {"schema":1,"version":1,"package":"com.example.cwbaseline","permissions":[],"packages":[],"providers":[],"intents":[],"sha256":"01dd2c05751c59775654376f452ce366e0657d241862235deaa3121b8d6f2f6e","missing":0,"parts":1,"broad":false}
+
+Event 165 1798451717133 1 · Complete
+No comparable complete manifests.
+
+Target=false weights=13/74 score=17.56756756756757
+.
+
+Time: 1.507
+
+OK (1 test)

@@ -1,0 +1,21 @@
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+app-debug-androidTest.apk com.consentwise.app.test 0 ['android.permission.REORDER_TASKS']
+app-debug.apk com.consentwise.app 3 ['android.permission.ACCESS_NETWORK_STATE', 'android.permission.FOREGROUND_SERVICE', 'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.WAKE_LOCK', 'com.consentwise.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+app-release-unsigned.apk com.consentwise.app 3 ['android.permission.ACCESS_NETWORK_STATE', 'android.permission.FOREGROUND_SERVICE', 'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.WAKE_LOCK', 'com.consentwise.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+lab-authority-debug.apk com.example.cwprovider 1 []
+lab-baseline-debug.apk com.example.cwbaseline 1 []
+lab-explicitName-debug.apk com.example.cwsource 1 []
+lab-implicit-debug.apk com.example.cwintent 1 []
+lab-receiverApp-debug.apk com.example.cwtarget 1 []
+lab-startupTest-debug.apk com.example.cwbaseline 3 []
+lab-updated-debug.apk com.example.cwbaseline 2 ['android.permission.CAMERA']
+lab-workerTest-debug.apk com.example.cwbaseline 4 ['android.permission.CAMERA']

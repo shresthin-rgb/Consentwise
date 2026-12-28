@@ -1,0 +1,702 @@
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+Starting a Gradle Daemon, 1 busy and 1 incompatible Daemons could not be reused, use --status for details
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeDebugStartupProfile UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :lab:preBuild UP-TO-DATE
+> Task :lab:preAuthorityDebugBuild UP-TO-DATE
+> Task :lab:mergeAuthorityDebugNativeDebugMetadata NO-SOURCE
+> Task :lab:javaPreCompileAuthorityDebug
+> Task :lab:checkAuthorityDebugAarMetadata
+> Task :lab:generateAuthorityDebugResValues
+> Task :lab:mapAuthorityDebugSourceSetPaths
+> Task :lab:generateAuthorityDebugResources
+> Task :lab:mergeAuthorityDebugResources
+> Task :lab:packageAuthorityDebugResources
+> Task :lab:parseAuthorityDebugLocalResources
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :lab:createAuthorityDebugCompatibleScreenManifests
+> Task :lab:extractDeepLinksAuthorityDebug
+> Task :lab:processAuthorityDebugMainManifest
+> Task :lab:processAuthorityDebugManifest
+> Task :lab:mergeAuthorityDebugShaders
+> Task :lab:compileAuthorityDebugShaders NO-SOURCE
+> Task :lab:generateAuthorityDebugAssets UP-TO-DATE
+> Task :lab:mergeAuthorityDebugAssets
+> Task :lab:processAuthorityDebugManifestForPackage
+> Task :lab:compressAuthorityDebugAssets
+> Task :lab:processAuthorityDebugJavaRes NO-SOURCE
+> Task :lab:mergeAuthorityDebugJavaResource
+> Task :lab:checkAuthorityDebugDuplicateClasses
+> Task :lab:desugarAuthorityDebugFileDependencies
+> Task :lab:mergeAuthorityDebugStartupProfile
+> Task :lab:mergeExtDexAuthorityDebug
+> Task :lab:mergeLibDexAuthorityDebug
+> Task :lab:mergeAuthorityDebugJniLibFolders
+> Task :lab:mergeAuthorityDebugNativeLibs NO-SOURCE
+> Task :lab:stripAuthorityDebugDebugSymbols NO-SOURCE
+> Task :lab:validateSigningAuthorityDebug
+> Task :lab:writeAuthorityDebugAppMetadata
+> Task :lab:writeAuthorityDebugSigningConfigVersions
+> Task :lab:preBaselineDebugBuild UP-TO-DATE
+> Task :lab:mergeBaselineDebugNativeDebugMetadata NO-SOURCE
+> Task :lab:javaPreCompileBaselineDebug
+> Task :lab:checkBaselineDebugAarMetadata
+> Task :lab:generateBaselineDebugResValues
+> Task :lab:mapBaselineDebugSourceSetPaths
+> Task :lab:generateBaselineDebugResources
+> Task :lab:mergeBaselineDebugResources
+> Task :lab:packageBaselineDebugResources
+> Task :lab:parseBaselineDebugLocalResources
+> Task :lab:createBaselineDebugCompatibleScreenManifests
+> Task :lab:extractDeepLinksBaselineDebug
+> Task :lab:processBaselineDebugMainManifest
+> Task :lab:processBaselineDebugManifest
+> Task :lab:processBaselineDebugManifestForPackage
+> Task :lab:processAuthorityDebugResources
+> Task :lab:processBaselineDebugResources
+
+> Task :lab:compileAuthorityDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :lab:dexBuilderAuthorityDebug
+> Task :lab:mergeProjectDexAuthorityDebug
+
+> Task :lab:compileBaselineDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :lab:mergeBaselineDebugShaders
+> Task :lab:compileBaselineDebugShaders NO-SOURCE
+> Task :lab:generateBaselineDebugAssets UP-TO-DATE
+> Task :lab:mergeBaselineDebugAssets
+> Task :lab:compressBaselineDebugAssets
+> Task :lab:processBaselineDebugJavaRes NO-SOURCE
+> Task :lab:mergeBaselineDebugJavaResource
+> Task :lab:checkBaselineDebugDuplicateClasses
+> Task :lab:desugarBaselineDebugFileDependencies
+> Task :lab:mergeBaselineDebugStartupProfile
+> Task :lab:mergeExtDexBaselineDebug
+> Task :lab:packageAuthorityDebug
+> Task :lab:mergeLibDexBaselineDebug
+> Task :lab:createAuthorityDebugApkListingFileRedirect
+> Task :lab:assembleAuthorityDebug
+> Task :lab:dexBuilderBaselineDebug
+> Task :lab:mergeBaselineDebugJniLibFolders
+> Task :lab:mergeBaselineDebugNativeLibs NO-SOURCE
+> Task :lab:stripBaselineDebugDebugSymbols NO-SOURCE
+> Task :lab:mergeProjectDexBaselineDebug
+> Task :lab:validateSigningBaselineDebug
+> Task :lab:writeBaselineDebugAppMetadata
+> Task :lab:writeBaselineDebugSigningConfigVersions
+> Task :lab:preExplicitNameDebugBuild UP-TO-DATE
+> Task :lab:mergeExplicitNameDebugNativeDebugMetadata NO-SOURCE
+> Task :lab:javaPreCompileExplicitNameDebug
+> Task :lab:checkExplicitNameDebugAarMetadata
+> Task :lab:generateExplicitNameDebugResValues
+> Task :lab:mapExplicitNameDebugSourceSetPaths
+> Task :lab:generateExplicitNameDebugResources
+> Task :lab:packageBaselineDebug
+> Task :lab:createBaselineDebugApkListingFileRedirect
+> Task :lab:assembleBaselineDebug
+> Task :lab:mergeExplicitNameDebugResources
+> Task :lab:packageExplicitNameDebugResources
+> Task :lab:createExplicitNameDebugCompatibleScreenManifests
+> Task :lab:parseExplicitNameDebugLocalResources
+> Task :lab:extractDeepLinksExplicitNameDebug
+> Task :lab:processExplicitNameDebugMainManifest
+> Task :lab:processExplicitNameDebugManifest
+> Task :lab:mergeExplicitNameDebugShaders
+> Task :lab:compileExplicitNameDebugShaders NO-SOURCE
+> Task :lab:generateExplicitNameDebugAssets UP-TO-DATE
+> Task :lab:processExplicitNameDebugManifestForPackage
+> Task :lab:mergeExplicitNameDebugAssets
+> Task :lab:compressExplicitNameDebugAssets
+> Task :lab:processExplicitNameDebugJavaRes NO-SOURCE
+> Task :lab:mergeExplicitNameDebugJavaResource
+> Task :lab:checkExplicitNameDebugDuplicateClasses
+> Task :lab:desugarExplicitNameDebugFileDependencies
+> Task :lab:mergeExplicitNameDebugStartupProfile
+> Task :lab:mergeExtDexExplicitNameDebug
+> Task :lab:mergeLibDexExplicitNameDebug
+> Task :lab:mergeExplicitNameDebugJniLibFolders
+> Task :lab:mergeExplicitNameDebugNativeLibs NO-SOURCE
+> Task :lab:stripExplicitNameDebugDebugSymbols NO-SOURCE
+> Task :lab:validateSigningExplicitNameDebug
+> Task :lab:writeExplicitNameDebugAppMetadata
+> Task :lab:writeExplicitNameDebugSigningConfigVersions
+> Task :lab:preImplicitDebugBuild UP-TO-DATE
+> Task :lab:mergeImplicitDebugNativeDebugMetadata NO-SOURCE
+> Task :lab:javaPreCompileImplicitDebug
+> Task :lab:checkImplicitDebugAarMetadata
+> Task :lab:generateImplicitDebugResValues
+> Task :lab:mapImplicitDebugSourceSetPaths
+> Task :lab:processExplicitNameDebugResources
+> Task :lab:generateImplicitDebugResources
+
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+> Task :lab:compileExplicitNameDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+
+> Task :lab:dexBuilderExplicitNameDebug
+> Task :lab:mergeImplicitDebugResources
+> Task :lab:mergeProjectDexExplicitNameDebug
+> Task :lab:packageImplicitDebugResources
+> Task :lab:parseImplicitDebugLocalResources
+> Task :lab:createImplicitDebugCompatibleScreenManifests
+> Task :lab:extractDeepLinksImplicitDebug
+> Task :lab:processImplicitDebugMainManifest
+> Task :lab:processImplicitDebugManifest
+> Task :lab:packageExplicitNameDebug
+> Task :lab:createExplicitNameDebugApkListingFileRedirect
+> Task :lab:assembleExplicitNameDebug
+> Task :lab:mergeImplicitDebugShaders
+> Task :lab:compileImplicitDebugShaders NO-SOURCE
+> Task :lab:generateImplicitDebugAssets UP-TO-DATE
+> Task :lab:mergeImplicitDebugAssets
+> Task :lab:compressImplicitDebugAssets
+> Task :lab:checkImplicitDebugDuplicateClasses
+> Task :lab:processImplicitDebugManifestForPackage
+> Task :lab:desugarImplicitDebugFileDependencies
+> Task :lab:mergeImplicitDebugStartupProfile
+> Task :lab:mergeExtDexImplicitDebug
+> Task :lab:processImplicitDebugJavaRes NO-SOURCE
+> Task :lab:mergeImplicitDebugJavaResource
+> Task :lab:mergeLibDexImplicitDebug
+> Task :lab:mergeImplicitDebugJniLibFolders
+> Task :lab:mergeImplicitDebugNativeLibs NO-SOURCE
+> Task :lab:stripImplicitDebugDebugSymbols NO-SOURCE
+> Task :lab:validateSigningImplicitDebug
+> Task :lab:writeImplicitDebugAppMetadata
+> Task :lab:writeImplicitDebugSigningConfigVersions
+> Task :lab:preReceiverAppDebugBuild UP-TO-DATE
+> Task :lab:mergeReceiverAppDebugNativeDebugMetadata NO-SOURCE
+> Task :lab:javaPreCompileReceiverAppDebug
+> Task :lab:checkReceiverAppDebugAarMetadata
+> Task :lab:generateReceiverAppDebugResValues
+> Task :lab:mapReceiverAppDebugSourceSetPaths
+> Task :lab:processImplicitDebugResources
+> Task :lab:generateReceiverAppDebugResources
+
+> Task :lab:compileImplicitDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :lab:dexBuilderImplicitDebug
+> Task :lab:mergeProjectDexImplicitDebug
+> Task :lab:mergeReceiverAppDebugResources
+> Task :lab:packageReceiverAppDebugResources
+> Task :lab:parseReceiverAppDebugLocalResources
+> Task :lab:createReceiverAppDebugCompatibleScreenManifests
+> Task :lab:extractDeepLinksReceiverAppDebug
+> Task :lab:processReceiverAppDebugMainManifest
+> Task :lab:processReceiverAppDebugManifest
+> Task :lab:packageImplicitDebug
+> Task :lab:createImplicitDebugApkListingFileRedirect
+> Task :lab:assembleImplicitDebug
+> Task :lab:mergeReceiverAppDebugShaders
+> Task :lab:compileReceiverAppDebugShaders NO-SOURCE
+> Task :lab:generateReceiverAppDebugAssets UP-TO-DATE
+> Task :lab:mergeReceiverAppDebugAssets
+> Task :lab:compressReceiverAppDebugAssets
+> Task :lab:processReceiverAppDebugManifestForPackage
+> Task :lab:checkReceiverAppDebugDuplicateClasses
+> Task :lab:desugarReceiverAppDebugFileDependencies
+> Task :lab:mergeReceiverAppDebugStartupProfile
+> Task :lab:mergeExtDexReceiverAppDebug
+> Task :lab:mergeLibDexReceiverAppDebug
+> Task :lab:processReceiverAppDebugJavaRes NO-SOURCE
+> Task :lab:mergeReceiverAppDebugJavaResource
+> Task :lab:mergeReceiverAppDebugJniLibFolders
+> Task :lab:mergeReceiverAppDebugNativeLibs NO-SOURCE
+> Task :lab:stripReceiverAppDebugDebugSymbols NO-SOURCE
+> Task :lab:validateSigningReceiverAppDebug
+> Task :lab:writeReceiverAppDebugAppMetadata
+> Task :lab:writeReceiverAppDebugSigningConfigVersions
+> Task :lab:preUpdatedDebugBuild UP-TO-DATE
+> Task :lab:mergeUpdatedDebugNativeDebugMetadata NO-SOURCE
+> Task :lab:javaPreCompileUpdatedDebug
+> Task :lab:checkUpdatedDebugAarMetadata
+> Task :lab:generateUpdatedDebugResValues
+> Task :lab:mapUpdatedDebugSourceSetPaths
+> Task :lab:processReceiverAppDebugResources
+> Task :lab:generateUpdatedDebugResources
+
+> Task :lab:compileReceiverAppDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :lab:dexBuilderReceiverAppDebug
+> Task :lab:mergeUpdatedDebugResources
+> Task :lab:mergeProjectDexReceiverAppDebug
+> Task :lab:packageUpdatedDebugResources
+> Task :lab:parseUpdatedDebugLocalResources
+> Task :lab:createUpdatedDebugCompatibleScreenManifests
+> Task :lab:extractDeepLinksUpdatedDebug
+> Task :lab:processUpdatedDebugMainManifest
+> Task :lab:processUpdatedDebugManifest
+> Task :lab:packageReceiverAppDebug
+> Task :lab:createReceiverAppDebugApkListingFileRedirect
+> Task :lab:assembleReceiverAppDebug
+> Task :lab:mergeUpdatedDebugShaders
+> Task :lab:compileUpdatedDebugShaders NO-SOURCE
+> Task :lab:generateUpdatedDebugAssets UP-TO-DATE
+> Task :lab:mergeUpdatedDebugAssets
+> Task :lab:compressUpdatedDebugAssets
+> Task :lab:processUpdatedDebugManifestForPackage
+> Task :lab:checkUpdatedDebugDuplicateClasses
+> Task :lab:desugarUpdatedDebugFileDependencies
+> Task :lab:mergeUpdatedDebugStartupProfile
+> Task :lab:mergeExtDexUpdatedDebug
+> Task :lab:mergeLibDexUpdatedDebug
+> Task :lab:processUpdatedDebugJavaRes NO-SOURCE
+> Task :lab:mergeUpdatedDebugJavaResource
+> Task :lab:mergeUpdatedDebugJniLibFolders
+> Task :lab:mergeUpdatedDebugNativeLibs NO-SOURCE
+> Task :lab:stripUpdatedDebugDebugSymbols NO-SOURCE
+> Task :lab:validateSigningUpdatedDebug
+> Task :lab:writeUpdatedDebugAppMetadata
+> Task :lab:writeUpdatedDebugSigningConfigVersions
+> Task :lab:processUpdatedDebugResources
+> Task :app:bundleDebugClassesToCompileJar
+
+> Task :lab:compileUpdatedDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :lab:dexBuilderUpdatedDebug
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:javaPreCompileDebugAndroidTest
+> Task :lab:mergeProjectDexUpdatedDebug
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:generateDebugAndroidTestResources
+> Task :lab:packageUpdatedDebug
+> Task :app:mergeDebugAndroidTestResources
+> Task :lab:createUpdatedDebugApkListingFileRedirect
+> Task :lab:assembleUpdatedDebug
+> Task :lab:assembleDebug
+> Task :app:processDebugAndroidTestManifest
+> Task :app:mergeDebugAndroidTestShaders
+> Task :app:compileDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:processDebugAndroidTestJavaRes NO-SOURCE
+> Task :app:processDebugAndroidTestResources
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:compileDebugAndroidTestJavaWithJavac
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeDebugAndroidTestGlobalSynthetics
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:compileDebugUnitTestJavaWithJavac
+> Task :app:processDebugUnitTestJavaRes
+
+> Task :app:testDebugUnitTest
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:javaPreCompileRelease
+> Task :app:generateReleaseResValues
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:checkReleaseAarMetadata
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest
+> Task :app:processReleaseUnitTestJavaRes
+> Task :lab:bundleAuthorityDebugClassesToRuntimeJar
+> Task :lab:bundleAuthorityDebugClassesToCompileJar
+> Task :lab:preAuthorityDebugUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileAuthorityDebugUnitTest
+> Task :lab:compileAuthorityDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:processAuthorityDebugUnitTestJavaRes NO-SOURCE
+> Task :lab:testAuthorityDebugUnitTest NO-SOURCE
+> Task :lab:preAuthorityReleaseBuild UP-TO-DATE
+> Task :lab:javaPreCompileAuthorityRelease
+> Task :lab:checkAuthorityReleaseAarMetadata
+> Task :lab:generateAuthorityReleaseResValues
+> Task :lab:mapAuthorityReleaseSourceSetPaths
+> Task :app:mergeReleaseResources
+> Task :lab:generateAuthorityReleaseResources
+> Task :lab:mergeAuthorityReleaseResources
+> Task :lab:packageAuthorityReleaseResources
+> Task :lab:parseAuthorityReleaseLocalResources
+> Task :lab:createAuthorityReleaseCompatibleScreenManifests
+> Task :lab:extractDeepLinksAuthorityRelease
+> Task :lab:processAuthorityReleaseMainManifest
+> Task :lab:processAuthorityReleaseManifest
+> Task :lab:processAuthorityReleaseManifestForPackage
+> Task :lab:processAuthorityReleaseResources
+
+> Task :lab:compileAuthorityReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :lab:bundleAuthorityReleaseClassesToRuntimeJar
+> Task :lab:bundleAuthorityReleaseClassesToCompileJar
+> Task :lab:preAuthorityReleaseUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileAuthorityReleaseUnitTest
+> Task :lab:compileAuthorityReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:processAuthorityReleaseJavaRes NO-SOURCE
+> Task :lab:processAuthorityReleaseUnitTestJavaRes NO-SOURCE
+> Task :lab:testAuthorityReleaseUnitTest NO-SOURCE
+> Task :lab:bundleBaselineDebugClassesToRuntimeJar
+> Task :lab:bundleBaselineDebugClassesToCompileJar
+> Task :lab:preBaselineDebugUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileBaselineDebugUnitTest
+> Task :lab:compileBaselineDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:processBaselineDebugUnitTestJavaRes NO-SOURCE
+> Task :lab:testBaselineDebugUnitTest NO-SOURCE
+> Task :lab:preBaselineReleaseBuild UP-TO-DATE
+> Task :lab:javaPreCompileBaselineRelease
+> Task :lab:checkBaselineReleaseAarMetadata
+> Task :lab:generateBaselineReleaseResValues
+> Task :lab:mapBaselineReleaseSourceSetPaths
+> Task :lab:generateBaselineReleaseResources
+> Task :lab:mergeBaselineReleaseResources
+> Task :lab:packageBaselineReleaseResources
+> Task :lab:parseBaselineReleaseLocalResources
+> Task :lab:createBaselineReleaseCompatibleScreenManifests
+> Task :lab:extractDeepLinksBaselineRelease
+> Task :lab:processBaselineReleaseMainManifest
+> Task :lab:processBaselineReleaseManifest
+> Task :lab:processBaselineReleaseManifestForPackage
+> Task :lab:processBaselineReleaseResources
+
+> Task :lab:compileBaselineReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :lab:bundleBaselineReleaseClassesToRuntimeJar
+> Task :lab:bundleBaselineReleaseClassesToCompileJar
+> Task :lab:preBaselineReleaseUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileBaselineReleaseUnitTest
+> Task :lab:compileBaselineReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:processBaselineReleaseJavaRes NO-SOURCE
+> Task :lab:processBaselineReleaseUnitTestJavaRes NO-SOURCE
+> Task :lab:testBaselineReleaseUnitTest NO-SOURCE
+> Task :lab:bundleExplicitNameDebugClassesToRuntimeJar
+> Task :lab:bundleExplicitNameDebugClassesToCompileJar
+> Task :lab:preExplicitNameDebugUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileExplicitNameDebugUnitTest
+> Task :lab:compileExplicitNameDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:processExplicitNameDebugUnitTestJavaRes NO-SOURCE
+> Task :lab:testExplicitNameDebugUnitTest NO-SOURCE
+> Task :lab:preExplicitNameReleaseBuild UP-TO-DATE
+> Task :lab:javaPreCompileExplicitNameRelease
+> Task :lab:checkExplicitNameReleaseAarMetadata
+> Task :lab:generateExplicitNameReleaseResValues
+> Task :lab:mapExplicitNameReleaseSourceSetPaths
+> Task :lab:generateExplicitNameReleaseResources
+> Task :lab:mergeExplicitNameReleaseResources
+> Task :lab:packageExplicitNameReleaseResources
+> Task :lab:parseExplicitNameReleaseLocalResources
+> Task :lab:createExplicitNameReleaseCompatibleScreenManifests
+> Task :lab:extractDeepLinksExplicitNameRelease
+> Task :lab:processExplicitNameReleaseMainManifest
+> Task :lab:processExplicitNameReleaseManifest
+> Task :lab:processExplicitNameReleaseManifestForPackage
+> Task :lab:processExplicitNameReleaseResources
+
+> Task :lab:compileExplicitNameReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :lab:bundleExplicitNameReleaseClassesToRuntimeJar
+> Task :lab:bundleExplicitNameReleaseClassesToCompileJar
+> Task :lab:preExplicitNameReleaseUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileExplicitNameReleaseUnitTest
+> Task :lab:compileExplicitNameReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:processExplicitNameReleaseJavaRes NO-SOURCE
+> Task :lab:processExplicitNameReleaseUnitTestJavaRes NO-SOURCE
+> Task :lab:testExplicitNameReleaseUnitTest NO-SOURCE
+> Task :lab:bundleImplicitDebugClassesToRuntimeJar
+> Task :lab:bundleImplicitDebugClassesToCompileJar
+> Task :lab:preImplicitDebugUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileImplicitDebugUnitTest
+> Task :lab:compileImplicitDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:processImplicitDebugUnitTestJavaRes NO-SOURCE
+> Task :lab:testImplicitDebugUnitTest NO-SOURCE
+> Task :lab:preImplicitReleaseBuild UP-TO-DATE
+> Task :lab:javaPreCompileImplicitRelease
+> Task :lab:checkImplicitReleaseAarMetadata
+> Task :lab:generateImplicitReleaseResValues
+> Task :lab:mapImplicitReleaseSourceSetPaths
+> Task :lab:generateImplicitReleaseResources
+> Task :lab:mergeImplicitReleaseResources
+> Task :lab:packageImplicitReleaseResources
+> Task :lab:parseImplicitReleaseLocalResources
+> Task :lab:createImplicitReleaseCompatibleScreenManifests
+> Task :lab:extractDeepLinksImplicitRelease
+> Task :lab:processImplicitReleaseMainManifest
+> Task :lab:processImplicitReleaseManifest
+> Task :lab:processImplicitReleaseManifestForPackage
+> Task :lab:processImplicitReleaseResources
+
+> Task :lab:compileImplicitReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+
+> Task :lab:bundleImplicitReleaseClassesToRuntimeJar
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+> Task :lab:bundleImplicitReleaseClassesToCompileJar
+> Task :lab:preImplicitReleaseUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileImplicitReleaseUnitTest
+> Task :lab:compileImplicitReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:processImplicitReleaseJavaRes NO-SOURCE
+> Task :lab:processImplicitReleaseUnitTestJavaRes NO-SOURCE
+> Task :lab:testImplicitReleaseUnitTest NO-SOURCE
+> Task :lab:bundleReceiverAppDebugClassesToRuntimeJar
+> Task :lab:bundleReceiverAppDebugClassesToCompileJar
+> Task :lab:preReceiverAppDebugUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileReceiverAppDebugUnitTest
+> Task :lab:compileReceiverAppDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:processReceiverAppDebugUnitTestJavaRes NO-SOURCE
+> Task :lab:testReceiverAppDebugUnitTest NO-SOURCE
+> Task :lab:preReceiverAppReleaseBuild UP-TO-DATE
+> Task :lab:javaPreCompileReceiverAppRelease
+> Task :lab:checkReceiverAppReleaseAarMetadata
+> Task :lab:generateReceiverAppReleaseResValues
+> Task :lab:mapReceiverAppReleaseSourceSetPaths
+> Task :lab:generateReceiverAppReleaseResources
+> Task :lab:mergeReceiverAppReleaseResources
+> Task :lab:packageReceiverAppReleaseResources
+> Task :lab:parseReceiverAppReleaseLocalResources
+> Task :lab:createReceiverAppReleaseCompatibleScreenManifests
+> Task :lab:extractDeepLinksReceiverAppRelease
+> Task :app:processReleaseResources
+> Task :lab:processReceiverAppReleaseMainManifest
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:processReleaseJavaRes
+> Task :app:compileReleaseUnitTestJavaWithJavac
+
+> Task :app:testReleaseUnitTest
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp -Djava.io.tmpdir=C:\tmp
+
+> Task :app:test
+> Task :lab:processReceiverAppReleaseManifest
+> Task :lab:preReceiverAppReleaseUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileReceiverAppReleaseUnitTest
+> Task :lab:processReceiverAppReleaseManifestForPackage
+> Task :lab:processReceiverAppReleaseJavaRes NO-SOURCE
+> Task :lab:processReceiverAppReleaseUnitTestJavaRes NO-SOURCE
+> Task :lab:bundleUpdatedDebugClassesToRuntimeJar
+> Task :lab:bundleUpdatedDebugClassesToCompileJar
+> Task :lab:preUpdatedDebugUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileUpdatedDebugUnitTest
+> Task :lab:compileUpdatedDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:processUpdatedDebugUnitTestJavaRes NO-SOURCE
+> Task :lab:testUpdatedDebugUnitTest NO-SOURCE
+> Task :lab:preUpdatedReleaseBuild UP-TO-DATE
+> Task :lab:javaPreCompileUpdatedRelease
+> Task :lab:checkUpdatedReleaseAarMetadata
+> Task :lab:generateUpdatedReleaseResValues
+> Task :lab:mapUpdatedReleaseSourceSetPaths
+> Task :lab:generateUpdatedReleaseResources
+> Task :lab:processReceiverAppReleaseResources
+> Task :lab:mergeUpdatedReleaseResources
+
+> Task :lab:compileReceiverAppReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+
+> Task :lab:bundleReceiverAppReleaseClassesToRuntimeJar
+> Task :lab:bundleReceiverAppReleaseClassesToCompileJar
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+> Task :lab:packageUpdatedReleaseResources
+> Task :lab:compileReceiverAppReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:testReceiverAppReleaseUnitTest NO-SOURCE
+> Task :lab:parseUpdatedReleaseLocalResources
+> Task :lab:createUpdatedReleaseCompatibleScreenManifests
+> Task :lab:extractDeepLinksUpdatedRelease
+> Task :lab:processUpdatedReleaseMainManifest
+> Task :lab:processUpdatedReleaseManifest
+> Task :lab:preUpdatedReleaseUnitTestBuild UP-TO-DATE
+> Task :lab:javaPreCompileUpdatedReleaseUnitTest
+> Task :lab:processUpdatedReleaseManifestForPackage
+> Task :lab:processUpdatedReleaseJavaRes NO-SOURCE
+> Task :lab:processUpdatedReleaseUnitTestJavaRes NO-SOURCE
+> Task :lab:processUpdatedReleaseResources
+
+> Task :lab:compileUpdatedReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :lab:bundleUpdatedReleaseClassesToRuntimeJar
+> Task :lab:bundleUpdatedReleaseClassesToCompileJar
+> Task :lab:compileUpdatedReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :lab:testUpdatedReleaseUnitTest NO-SOURCE
+> Task :lab:test UP-TO-DATE
+
+BUILD SUCCESSFUL in 3m 6s
+405 actionable tasks: 383 executed, 22 up-to-date

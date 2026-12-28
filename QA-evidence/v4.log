@@ -1,0 +1,49 @@
+2026-12-28T15:32:31.4241678+05:30
+
+com.consentwise.app.LabTest:
+Inventory=375 Room=375 scans=4
+
+LAB 1798451698637 {"schema":1,"version":1,"package":"com.example.cwsource","permissions":[],"packages":["com.example.cwtarget"],"providers":[],"intents":[],"sha256":"5e0ec49aa420d58006fa480d3bec29dcd6f9623b6ba88110284962ff80254439","missing":0,"parts":1,"broad":false}
+
+LAB 1798451697390 {"schema":1,"version":1,"package":"com.example.cwintent","permissions":[],"packages":[],"providers":[],"intents":[{"actions":["com.example.lab.TEST"],"categories":[],"data":[]}],"sha256":"1aabd8df9b7ba712dc22478ea70bb55609212aaf67c6446d31c1f609b148bfc5","missing":0,"parts":1,"broad":false}
+
+LAB 1798451691860 {"schema":1,"version":1,"package":"com.example.cwprovider","permissions":[],"packages":[],"providers":["com.example.cwtarget.empty"],"intents":[],"sha256":"dd75372011a6d94c51dca3340245b4ba72a5dddd8c588cb557fce41f3a48e5c7","missing":0,"parts":1,"broad":false}
+
+LAB 1798451698646 {"schema":1,"version":1,"package":"com.example.cwtarget","permissions":[],"packages":[],"providers":[],"intents":[],"sha256":"7439d165e7c7d8a41729e079bc45d96e1c1ee0e18cf79c70752a78e64edcd1bd","missing":0,"parts":1,"broad":false}
+
+LAB 1798452056068 {"schema":1,"version":3,"package":"com.example.cwbaseline","permissions":[],"packages":[],"providers":[],"intents":[],"sha256":"e884a0b4bae8858824f7b1846285c349eb6cfc31f3c3285358fbbdae47f1ace2","missing":0,"parts":1,"broad":false}
+
+Event 202 1798452056080 Build 2 → 3 · Complete
+− permissions · android.permission.CAMERA
+− packages · com.example.cwtarget
+
+
+Event 201 1798452002131 Build 1 → 2 · Complete
++ permissions · android.permission.CAMERA
++ packages · com.example.cwtarget
+
+
+Event 165 1798451717133 1 · Complete
+No comparable complete manifests.
+
+Error in inspect(com.consentwise.app.LabTest):
+java.lang.AssertionError: expected:<4> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at com.consentwise.app.LabTest.inspect(LabTest.java:54)
+
+
+Time: 1.374
+There was 1 failure:
+1) inspect(com.consentwise.app.LabTest)
+java.lang.AssertionError: expected:<4> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at com.consentwise.app.LabTest.inspect(LabTest.java:54)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1

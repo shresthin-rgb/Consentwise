@@ -2,6 +2,14 @@
 
 ConsentWise reads Android app declarations on the phone and checks which installed packages can discover one another. It combines a Java 17 scanner, Android XML views, a Room database and optional WorkManager checks. Android 13 or newer is required.
 
+## Downloads and verification
+
+[Android debug APK](https://github.com/shresthin-rgb/Consentwise/raw/main/deliverables/ConsentWise-debug.apk) | [Source snapshot](https://github.com/shresthin-rgb/Consentwise/raw/main/deliverables/ConsentWise-source.zip) | [Lab and instrumentation kit](https://github.com/shresthin-rgb/Consentwise/raw/main/deliverables/ConsentWise-lab.zip) | [SHA-256 checksums](deliverables/SHA256SUMS.txt)
+
+This development build targets Android 13 and newer. The [unsigned release APK](deliverables/ConsentWise-release-unsigned.apk) requires signing before installation. Preserve existing data and check the signer before installing over another build.
+
+The Samsung API 33 run passed 10 instrumentation tests. The host suite passed 21 tests in each of two variants. See the [QA report](QA-REPORT.md) for failures, retests and unverified scenarios, the [test guide](TESTING.md) for the lab sequence and the [handover](HANDOVER.md) for the latest checkpoint.
+
 ## First run
 
 1. Open ConsentWise. Wait for the first inventory to finish. The time depends on the number of visible apps and splits.
@@ -33,7 +41,7 @@ On Linux and macOS use ./gradlew. The app is in app/build/outputs/apk/debug/app-
 
 ## Phone tests
 
-See [TESTING.md](TESTING.md) for a repeatable sample app update and the optional Android test suite. Source in this project builds the samples. Never publish signing keys, personal inventories or third-party application archives.
+See [TESTING.md](TESTING.md) for a repeatable sample app update and the optional Android test suite. The lab builds eight flavors, including four forward-only versions of the baseline package. See [QA results](QA-REPORT.md) for the tested builds. Never publish signing keys, personal inventories or third-party application archives.
 
 ## Attribution
 

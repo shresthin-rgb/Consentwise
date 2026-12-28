@@ -1,0 +1,84 @@
+  JOB #u0a83/0: ada5717 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+    u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Minimum latency: +11h59m59s968ms
+    Required constraints: BATTERY_NOT_LOW TIMING_DELAY UID_NOT_RESTRICTED [0x80200002]
+    Unsatisfied constraints: TIMING_DELAY [0x80000000]
+  0-ComponentInfo{com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService}: ServiceInfo{4a92614 androidx.work.impl.background.systemjob.SystemJobService}
+          -19s211ms   START: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+          -19s124ms    STOP: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService unexpectedly disconnected
+          -18s143ms   START: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+          -14s926ms    STOP: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService app called jobFinished
+      cf2b657 #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Required constraints: BATTERY_NOT_LOW UID_NOT_RESTRICTED [0x200002]
+      d228b8d #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Required constraints: BATTERY_NOT_LOW UID_NOT_RESTRICTED [0x200002]
+2026-12-28T15:32:05.0052886+05:30 lab target in foreground
+2026-12-28T15:32:10.3959475+05:30 lab target in foreground
+2026-12-28T15:32:15.4235863+05:30 Forced job 0 diagnostic
+Running job [FORCED]
+2026-12-28T15:32:30.9804055+05:30 lab target in foreground
+  JOB #u0a83/0: ada5717 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+    u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Minimum latency: +11h59m59s968ms
+    Required constraints: BATTERY_NOT_LOW TIMING_DELAY UID_NOT_RESTRICTED [0x80200002]
+    Unsatisfied constraints: TIMING_DELAY [0x80000000]
+  0-ComponentInfo{com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService}: ServiceInfo{4a92614 androidx.work.impl.background.systemjob.SystemJobService}
+          -58s793ms   START: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+          -58s706ms    STOP: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService unexpectedly disconnected
+          -57s725ms   START: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+          -54s508ms    STOP: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService app called jobFinished
+      cf2b657 #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Required constraints: BATTERY_NOT_LOW UID_NOT_RESTRICTED [0x200002]
+      d228b8d #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Required constraints: BATTERY_NOT_LOW UID_NOT_RESTRICTED [0x200002]
+  JOB #u0a83/0: ef88087 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+    u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Minimum latency: +11h59m3s417ms
+    Required constraints: BATTERY_NOT_LOW TIMING_DELAY UID_NOT_RESTRICTED [0x80200002]
+    Unsatisfied constraints: TIMING_DELAY [0x80000000]
+  0-ComponentInfo{com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService}: ServiceInfo{4a92614 androidx.work.impl.background.systemjob.SystemJobService}
+        -1m10s510ms   START: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        -1m10s423ms    STOP: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService unexpectedly disconnected
+        -1m09s442ms   START: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        -1m06s225ms    STOP: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService app called jobFinished
+      cf2b657 #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Required constraints: BATTERY_NOT_LOW UID_NOT_RESTRICTED [0x200002]
+      d228b8d #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Required constraints: BATTERY_NOT_LOW UID_NOT_RESTRICTED [0x200002]
+  JOB #u0a83/2: f5c9462 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+    u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Minimum latency: +11h59m59s955ms
+    Required constraints: BATTERY_NOT_LOW TIMING_DELAY UID_NOT_RESTRICTED [0x80200002]
+    Unsatisfied constraints: TIMING_DELAY [0x80000000]
+  0-ComponentInfo{com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService}: ServiceInfo{4a92614 androidx.work.impl.background.systemjob.SystemJobService}
+        -1m54s138ms   START: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        -1m54s051ms    STOP: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService unexpectedly disconnected
+        -1m53s070ms   START: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        -1m49s853ms    STOP: #u0a83/0 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService app called jobFinished
+          -20s437ms   START: #u0a83/1 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+          -20s347ms    STOP: #u0a83/1 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService unexpectedly disconnected
+          -15s280ms   START: #u0a83/1 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+           -9s997ms    STOP: #u0a83/1 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService app called jobFinished
+      92df327 #u0a83/1 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      Required constraints: BATTERY_NOT_LOW UID_NOT_RESTRICTED [0x200002]
+      de8bece #u0a83/1 com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+      u0a83 tag=*job*/com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService
+        Service: com.consentwise.app/androidx.work.impl.background.systemjob.SystemJobService

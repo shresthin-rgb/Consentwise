@@ -21,7 +21,7 @@ def decode(tool,path):
     def names(nodes): return sorted(set(n.get('name') for n in nodes if n.get('name')))
     permissions=names([n for n in m if n.tag.startswith('uses-permission')])
     with path.open('rb') as stream: digest=hashlib.file_digest(stream,'sha256').hexdigest()
-    return dict(schema=1,file=path.name,package=m.attrib['package'],version=int(m.attrib['versionCode'])+(int(m.get('versionCodeMajor',0))<<32),
+    return dict(schema=1,file=path.name,package=m.attrib['package'],version=int(m.get('versionCode',0))+(int(m.get('versionCodeMajor',0))<<32),
         versionName=m.get('versionName'),split=m.get('split',''),sha256=digest,date=datetime.date.today().isoformat(),
         permissions=permissions,broad='android.permission.QUERY_ALL_PACKAGES' in permissions,
         packages=names(m.findall('queries/package')),providers=[a for p in m.findall('queries/provider') for a in p.get('authorities','').split(';') if a],

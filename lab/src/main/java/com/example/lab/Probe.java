@@ -14,6 +14,7 @@ public class Probe extends android.app.Activity {
             result = "Lookup unavailable · " + e.getClass().getSimpleName();
         }
         text.setText(getPackageName() + "\n" + result);
+        android.util.Log.i("CWProbe", getPackageName() + " " + result);
         setContentView(text);
     }
 }

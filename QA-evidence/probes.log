@@ -1,0 +1,4 @@
+12-28 15:26:36.817  9925  9925 I CWProbe : com.example.cwsource Lookup succeeded
+12-28 15:26:37.919  9976  9976 I CWProbe : com.example.cwintent Lookup succeeded
+12-28 15:26:39.038 10052 10052 I CWProbe : com.example.cwprovider Lookup succeeded
+12-28 15:26:40.104 10134 10134 I CWProbe : com.example.cwbaseline Lookup unavailable · NameNotFoundException

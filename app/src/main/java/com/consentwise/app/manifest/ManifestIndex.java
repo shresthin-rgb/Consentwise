@@ -19,9 +19,16 @@ public final class ManifestIndex {
     private final ManifestDao dao;
     private final PackageManager pm;
 
+    private final SharedPreferences state;
+
     public ManifestIndex(Context context) {
+        this(context, AppDatabase.getInstance(context), context.getSharedPreferences("index", 0));
+    }
+
+    ManifestIndex(Context context, AppDatabase database, SharedPreferences preferences) {
+        state = preferences;
         ctx = context.getApplicationContext();
-        db = AppDatabase.getInstance(ctx);
+        db = database;
         dao = db.manifests();
         pm = ctx.getPackageManager();
     }
@@ -134,8 +141,17 @@ public final class ManifestIndex {
 
     public Set<String> sync(BooleanSupplier stop, Consumer<String> progress, String force) {
         var packages = pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(0));
+        return reconcile(packages, stop, progress, force);
+    }
+
+    Set<String> reconcile(List<PackageInfo> packages, BooleanSupplier stop,
+            Consumer<String> progress, String force) {
         Set<String> missing = new HashSet<>(dao.names()), changed = new LinkedHashSet<>();
-        boolean initial = missing.isEmpty();
+        // Persist before the first row. Cancellation or process death can leave a
+        // partially populated cache, which is still the initial inventory.
+        boolean initial = missing.isEmpty() || state.getBoolean("initializing", false);
+        if (missing.isEmpty() && !state.edit().putBoolean("initializing", true).commit())
+            throw new IllegalStateException("Could not record initial indexing state");
         int i = 0;
         for (var p : packages) {
             if (stop.getAsBoolean()) return changed;
@@ -159,6 +175,8 @@ public final class ManifestIndex {
                         });
                 changed.add(pkg);
             }
+        if (initial && !stop.getAsBoolean() && !packages.isEmpty())
+            state.edit().remove("initializing").commit();
         dao.trim();
         return changed;
     }
