@@ -22,6 +22,34 @@ import java.util.List;
  */
 public class EdgeListAdapter extends RecyclerView.Adapter<EdgeListAdapter.ViewHolder> {
 
+    final java.util.Map<String, String> names = new java.util.HashMap<>();
+    String selected;
+
+    String explain(VisibilityObservation o) {
+        String a = names.getOrDefault(o.getSourcePackage(), o.getSourcePackage()),
+                b = names.getOrDefault(o.getTargetPackage(), o.getTargetPackage());
+        return switch (o.getStatus()) {
+            case VISIBLE -> a + " can discover that " + b + " is installed.";
+            case NOT_VISIBLE -> a + " couldn’t discover " + b + " during this scan.";
+            case UNKNOWN -> "We couldn’t verify whether " + a + " can discover " + b + ".";
+            case NOT_CHECKED -> "This connection wasn’t checked.";
+        };
+    }
+
+    void show(android.content.Context c, VisibilityObservation o) {
+        Ui.sheet(
+                c,
+                "App connection",
+                explain(o) + " Discovering an app doesn’t mean its contents were accessed.",
+                o.getSourcePackage()
+                        + " → "
+                        + o.getTargetPackage()
+                        + "\n"
+                        + o.getMethod()
+                        + " · "
+                        + o.getReason());
+    }
+
     private List<VisibilityObservation> items = new ArrayList<>();
 
     public void submitData(List<VisibilityObservation> list) {
@@ -40,9 +68,18 @@ public class EdgeListAdapter extends RecyclerView.Adapter<EdgeListAdapter.ViewHo
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         VisibilityObservation obs = items.get(position);
-        holder.pair.setText(obs.getSourcePackage() + " → " + obs.getTargetPackage());
-        holder.reason.setText(obs.getMethod() + " | " + obs.getReason());
-        holder.badge.setText(obs.getStatus().name());
+        String a = obs.getSourcePackage(), b = obs.getTargetPackage();
+        holder.pair.setText(names.getOrDefault(a, a) + " → " + names.getOrDefault(b, b));
+        holder.badge.setText(
+                switch (obs.getStatus()) {
+                    case VISIBLE -> "Can discover";
+                    case NOT_VISIBLE -> "Not visible";
+                    case UNKNOWN -> "Couldn’t verify";
+                    case NOT_CHECKED -> "Not checked";
+                });
+        holder.icon.setImageDrawable(
+                Ui.icon(holder.itemView.getContext(), a.equals(selected) ? b : a));
+        holder.itemView.setOnClickListener(v -> show(v.getContext(), obs));
 
         int colorRes;
         VisibilityStatus s = obs.getStatus();
@@ -71,13 +108,13 @@ public class EdgeListAdapter extends RecyclerView.Adapter<EdgeListAdapter.ViewHo
     static class ViewHolder extends RecyclerView.ViewHolder {
         final TextView pair;
         final TextView badge;
-        final TextView reason;
+        final android.widget.ImageView icon;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             pair = itemView.findViewById(R.id.tv_edge_pair);
             badge = itemView.findViewById(R.id.tv_edge_badge);
-            reason = itemView.findViewById(R.id.tv_edge_reason);
+            icon = itemView.findViewById(R.id.edge_icon);
         }
     }
 }

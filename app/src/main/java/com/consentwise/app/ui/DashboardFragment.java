@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -16,11 +15,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.consentwise.app.R;
-import com.consentwise.app.model.ScanRecord;
 import com.consentwise.app.viewmodel.PrivacyViewModel;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.Locale;
 
 public class DashboardFragment extends Fragment {
@@ -37,6 +33,11 @@ public class DashboardFragment extends Fragment {
             if ((app.getLabel() + " " + app.getPackageName())
                     .toLowerCase(Locale.ROOT)
                     .contains(filter)) result.add(app);
+        TextView count = requireView().findViewById(R.id.count);
+        count.setText(apps.size() + " apps found on this device");
+        TextView empty = requireView().findViewById(R.id.no_match);
+        empty.setText(filter.isEmpty() ? "No apps found yet." : "No matching apps");
+        empty.setVisibility(result.isEmpty() ? View.VISIBLE : View.GONE);
         var scan = viewModel.getCurrentScan().getValue();
         adapter.submitData(
                 result, scan == null ? java.util.Collections.emptyList() : scan.getAssessments());
@@ -57,11 +58,35 @@ public class DashboardFragment extends Fragment {
 
         view.findViewById(R.id.reports)
                 .setOnClickListener(v -> DeviceReports.menu(requireActivity()));
-        Button btnScan = view.findViewById(R.id.btn_run_scan);
-        ProgressBar progress = view.findViewById(R.id.progress_scan);
+        View btnScan = view.findViewById(R.id.btn_run_scan);
+        View busy = view.findViewById(R.id.busy);
         TextView tvStatus = view.findViewById(R.id.tv_scan_status);
-        TextView tvCoverage = view.findViewById(R.id.tv_scan_coverage);
-        TextView tvScopeTime = view.findViewById(R.id.tv_scan_scope_time);
+        View cancel = view.findViewById(R.id.cancel_home);
+        cancel.setOnClickListener(v -> viewModel.cancel());
+        ProgressBar progress = view.findViewById(R.id.progress_scan);
+        progress.setIndeterminate(true);
+        View wiz = view.findViewById(R.id.wiz);
+        if (getResources().getConfiguration().screenHeightDp < 500
+                || getResources().getConfiguration().fontScale > 1.5f)
+            view.findViewById(R.id.hero).setVisibility(View.GONE);
+        if (android.animation.ValueAnimator.areAnimatorsEnabled()) {
+            var floatUp =
+                    android.animation.ObjectAnimator.ofFloat(
+                            wiz, "translationY", 0f, -Ui.dp(requireContext(), 6));
+            floatUp.setDuration(1900);
+            floatUp.setRepeatCount(-1);
+            floatUp.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+            getViewLifecycleOwner()
+                    .getLifecycle()
+                    .addObserver(
+                            (androidx.lifecycle.LifecycleEventObserver)
+                                    (owner, event) -> {
+                                        if (event == androidx.lifecycle.Lifecycle.Event.ON_START)
+                                            floatUp.start();
+                                        if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP)
+                                            floatUp.cancel();
+                                    });
+        }
         RecyclerView rvApps = view.findViewById(R.id.rv_apps);
 
         adapter =
@@ -69,6 +94,10 @@ public class DashboardFragment extends Fragment {
                         app -> {
                             if (viewModel.getUiState().getValue()
                                     == PrivacyViewModel.UiState.PENDING) return;
+                            requireContext()
+                                    .getSystemService(
+                                            android.view.inputmethod.InputMethodManager.class)
+                                    .hideSoftInputFromWindow(view.getWindowToken(), 0);
                             viewModel.scan(app.getPackageName());
                             if (getActivity() instanceof MainActivity) {
                                 ((MainActivity) getActivity()).navigateToTab(R.id.nav_details);
@@ -77,13 +106,29 @@ public class DashboardFragment extends Fragment {
         rvApps.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvApps.setAdapter(adapter);
 
-        btnScan.setOnClickListener(
-                v -> {
-                    if (viewModel.getUiState().getValue() == PrivacyViewModel.UiState.PENDING)
-                        viewModel.cancel();
-                    else viewModel.refresh(false);
-                });
+        btnScan.setOnClickListener(v -> viewModel.refresh(false));
         android.widget.EditText search = view.findViewById(R.id.search);
+        view.findViewById(R.id.explore)
+                .setOnClickListener(
+                        v -> {
+                            search.requestFocus();
+                            requireContext()
+                                    .getSystemService(
+                                            android.view.inputmethod.InputMethodManager.class)
+                                    .showSoftInput(search, 0);
+                        });
+        view.findViewById(R.id.hero)
+                .setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        view.addOnLayoutChangeListener(
+                (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+                    int visibility =
+                            bottom - top < Ui.dp(v.getContext(), 405)
+                                            || v.getResources().getConfiguration().fontScale > 1.5f
+                                    ? View.GONE
+                                    : View.VISIBLE;
+                    View hero = v.findViewById(R.id.hero);
+                    if (hero.getVisibility() != visibility) hero.setVisibility(visibility);
+                });
         search.addTextChangedListener(
                 new android.text.TextWatcher() {
                     public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
@@ -97,90 +142,24 @@ public class DashboardFragment extends Fragment {
                 });
         viewModel.inventory.observe(getViewLifecycleOwner(), apps -> showInventory());
         viewModel.progress.observe(
-                getViewLifecycleOwner(),
-                msg -> {
-                    if (viewModel.getUiState().getValue() == PrivacyViewModel.UiState.PENDING)
-                        tvStatus.setText(msg);
-                });
-
+                getViewLifecycleOwner(), msg -> tvStatus.setText(Ui.progress(msg)));
+        viewModel.getCurrentScan().observe(getViewLifecycleOwner(), scan -> showInventory());
         viewModel
                 .getUiState()
                 .observe(
                         getViewLifecycleOwner(),
                         state -> {
-                            if (state == PrivacyViewModel.UiState.PENDING) {
-                                progress.setVisibility(View.VISIBLE);
-                                btnScan.setText("Cancel");
-                                tvStatus.setText("Scanning…");
-                            } else if (state == PrivacyViewModel.UiState.ERROR) {
-                                progress.setVisibility(View.GONE);
-                                btnScan.setText("Refresh apps");
-                                var last = viewModel.getCurrentScan().getValue();
+                            boolean pending = state == PrivacyViewModel.UiState.PENDING;
+                            btnScan.setEnabled(!pending);
+                            busy.setVisibility(
+                                    pending || state == PrivacyViewModel.UiState.ERROR
+                                            ? View.VISIBLE
+                                            : View.GONE);
+                            progress.setVisibility(pending ? View.VISIBLE : View.GONE);
+                            cancel.setVisibility(progress.getVisibility());
+                            if (state == PrivacyViewModel.UiState.ERROR)
                                 tvStatus.setText(
-                                        last == null
-                                                ? "Choose an app below"
-                                                : "Selected scan · "
-                                                        + last.getScanRecord()
-                                                                .getCompletionStatus());
-                                tvStatus.setText("Status: ERROR");
-                            } else {
-                                progress.setVisibility(View.GONE);
-                                btnScan.setText("Refresh apps");
-                                var last = viewModel.getCurrentScan().getValue();
-                                tvStatus.setText(
-                                        last == null
-                                                ? "Choose an app below"
-                                                : "Selected scan · "
-                                                        + last.getScanRecord()
-                                                                .getCompletionStatus());
-                            }
-                        });
-
-        viewModel
-                .getErrorMessage()
-                .observe(
-                        getViewLifecycleOwner(),
-                        msg -> {
-                            if (msg != null && !msg.isEmpty()) {
-                                tvStatus.setText("Error: " + msg);
-                            }
-                        });
-
-        viewModel
-                .getCurrentScan()
-                .observe(
-                        getViewLifecycleOwner(),
-                        scanResult -> {
-                            if (scanResult == null) {
-                                tvCoverage.setText("");
-                                tvScopeTime.setText("");
-                                return;
-                            }
-                            ScanRecord r = scanResult.getScanRecord();
-                            tvStatus.setText(
-                                    "Status: "
-                                            + r.getCompletionStatus()
-                                            + (r.isSyntheticDemo() ? " (MOCK DEMO)" : ""));
-                            tvCoverage.setText(
-                                    String.format(
-                                            Locale.US,
-                                            "Resolved / Eligible pairs: %d / %d (%.1f%%)",
-                                            r.getResolvedPairs(),
-                                            r.getEligiblePairs(),
-                                            r.getCoveragePercent()));
-
-                            String formattedTime =
-                                    new SimpleDateFormat("MMM dd, HH:mm:ss", Locale.US)
-                                            .format(new Date(r.getTimestamp()));
-                            tvScopeTime.setText(
-                                    "Scope: "
-                                            + r.getScope()
-                                            + " | API "
-                                            + r.getAndroidApi()
-                                            + " | Updated: "
-                                            + formattedTime);
-                            if (r.getEligiblePairs() == 0)
-                                tvCoverage.setText("Coverage unavailable · no other apps");
+                                        "We couldn’t check your apps. Tap refresh to try again.");
                         });
     }
 }

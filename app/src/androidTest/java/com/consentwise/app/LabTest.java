@@ -151,7 +151,8 @@ public class LabTest {
             inst.runOnMainSync(() -> {
                 var list = (RecyclerView) a.findViewById(R.id.rv_apps);
                 var row = list.findViewHolderForAdapterPosition(0).itemView;
-                assertTrue(((TextView) row.findViewById(R.id.tv_app_package)).getText().toString().startsWith(BASE));
+                String name = vm.inventory.getValue().stream().filter(x -> BASE.equals(x.getPackageName())).findFirst().orElseThrow().getLabel();
+                assertEquals(name, ((TextView) row.findViewById(R.id.tv_app_label)).getText().toString());
                 assertTrue(row.performClick());
             });
             await(() -> vm.getUiState().getValue() == PrivacyViewModel.UiState.READY);
@@ -159,6 +160,9 @@ public class LabTest {
             int pairs = vm.getCurrentScan().getValue().getObservations().size();
             assertTrue(pairs > 0);
             inst.runOnMainSync(() -> {
+                assertFalse(a.findViewById(R.id.tv_detail_meta).isShown());
+                a.findViewById(R.id.technical_toggle).performClick();
+                assertTrue(a.findViewById(R.id.tv_detail_meta).isShown());
                 assertTrue(((TextView) a.findViewById(R.id.tv_detail_meta)).getText().toString().contains(BASE));
                 a.navigateToTab(R.id.nav_graph);
                 a.getSupportFragmentManager().executePendingTransactions();
@@ -169,7 +173,9 @@ public class LabTest {
                 }
                 a.navigateToTab(R.id.nav_history);
                 a.getSupportFragmentManager().executePendingTransactions();
-                assertTrue(((TextView) a.findViewById(R.id.tv_history_summary)).getText().toString().contains(BASE));
+                String name = vm.getCurrentScan().getValue().getApps().stream()
+                        .filter(x -> BASE.equals(x.getPackageName())).findFirst().orElseThrow().getLabel();
+                assertTrue(((TextView) a.findViewById(R.id.tv_history_summary)).getText().toString().contains(name));
             });
             report("Dashboard search, details, graph filters and history OK, pairs=" + pairs);
         } finally {

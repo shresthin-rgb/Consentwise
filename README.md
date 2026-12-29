@@ -1,10 +1,10 @@
-# ConsentWise 2.1
+# ConsentWise 2.2
 
 ConsentWise reads Android app declarations on the phone and checks which installed packages can discover one another. It combines a Java 17 scanner, Android XML views, a Room database and optional WorkManager checks. Android 13 or newer is required.
 
 ## Current source and archived builds
 
-Build 2.1 from source to use the new visibility report. The prebuilt files, hashes and device QA below belong to 2.0. A fresh scan uses the new maths. Existing saved reports retain a legacy label.
+Build 2.2 from source to use the emerald interface and the visibility report. The prebuilt files, hashes and device QA below belong to 2.0. A fresh scan uses the new maths. Existing saved reports retain a legacy label.
 
 [Android debug APK](https://github.com/shresthin-rgb/Consentwise/raw/main/deliverables/ConsentWise-debug.apk) | [Source snapshot](https://github.com/shresthin-rgb/Consentwise/raw/main/deliverables/ConsentWise-source.zip) | [Lab and instrumentation kit](https://github.com/shresthin-rgb/Consentwise/raw/main/deliverables/ConsentWise-lab.zip) | [SHA-256 checksums](deliverables/SHA256SUMS.txt)
 
@@ -12,13 +12,17 @@ This development build targets Android 13 and newer. The [unsigned release APK](
 
 The Samsung API 33 run passed 10 instrumentation tests. The host suite passed 21 tests in each of two variants. See the [QA report](QA-REPORT.md) for failures, retests and unverified scenarios, the [test guide](TESTING.md) for the lab sequence and the [handover](HANDOVER.md) for the latest checkpoint.
 
+## Interface
+
+Home uses installed app icons and the bundled Manrope font ([OFL](app/src/main/assets/Manrope-OFL.txt)). Tap the information icon beside Your apps for app reports. Select an app to scan it. Expand a permission for an explanation or open Technical details for raw measurements. See which apps opens the outgoing connections. Tap an app or a list row to read what that direction means. History compares saved scans and keeps clearing device data behind a confirmation.
+
 ## First run
 
 1. Open ConsentWise. Wait for the first inventory to finish. The time depends on the number of visible apps and splits.
-2. Choose **Manifests → Installed apps** and tap a report. Check the version, read status, requested permissions, explicit package names, intent signatures and provider authorities. Tap **APK fingerprints** for full SHA-256 hashes on demand. The report itself fingerprints the combined readable manifest bytes.
-3. On the dashboard, search for an app and tap its row. Details shows the current permission flags and check results. Graph shows up to six peers and a complete scrollable list for the selected direction. An arrow means Android confirmed discoverability. Actual queries, data collection and transmission remain unknown.
+2. Choose **App information → Installed apps** and tap a report. Check the version, read status, requested permissions, explicit package names, intent signatures and provider authorities. Tap **APK fingerprints** for full SHA-256 hashes on demand. The report itself fingerprints the combined readable manifest bytes.
+3. On Home, search for an app and tap its row. App details shows the current permission flags and check results. Connections shows up to six peers and a complete scrollable list for the selected direction. An arrow means Android confirmed discoverability. Actual queries, data collection and transmission remain unknown.
 4. Open **History → App updates** to inspect detected package and declaration changes. **Saved scans** compares a selected app with an earlier scan in the same profile and Android API. Clearing local data removes reports, events and scans. Future checks can rebuild the index.
-5. **Manifests → Background checks and alerts** provides two independent options. Both start off. Enable checks for an approximately 12-hour schedule when the battery is not low. Enable alerts and grant notification permission for a generic local notification when comparable declarations change. Android may delay execution or silence notifications. Tap the notification to open the change log.
+5. **App information → Background checks and alerts** provides two independent options. Both start off. Enable checks for an approximately 12-hour schedule when the battery is not low. Enable alerts and grant notification permission for a generic local notification when comparable declarations change. Android may delay execution or silence notifications. Tap the notification to open the change log.
 
 ## How it works
 

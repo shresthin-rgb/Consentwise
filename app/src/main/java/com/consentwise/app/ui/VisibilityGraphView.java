@@ -13,7 +13,6 @@ import androidx.annotation.Nullable;
 
 import com.consentwise.app.model.AppInfo;
 import com.consentwise.app.model.VisibilityObservation;
-import com.consentwise.app.model.VisibilityStatus;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -65,6 +64,29 @@ public class VisibilityGraphView extends View {
                         }
                     });
     private float nodeRadius = 46f;
+    private final Map<String, android.graphics.drawable.Drawable> icons = new HashMap<>();
+    private float dash;
+    private android.animation.ValueAnimator motion;
+
+    @Override
+    protected void onDetachedFromWindow() {
+        if (motion != null) motion.cancel();
+        super.onDetachedFromWindow();
+    }
+
+    private void animateEdges() {
+        if (motion != null) motion.cancel();
+        if (!android.animation.ValueAnimator.areAnimatorsEnabled() || observations.isEmpty())
+            return;
+        motion = android.animation.ValueAnimator.ofFloat(0, Ui.dp(getContext(), 60));
+        motion.setDuration(2000);
+        motion.addUpdateListener(
+                a -> {
+                    dash = (float) a.getAnimatedValue();
+                    invalidate();
+                });
+        motion.start();
+    }
 
     public VisibilityGraphView(Context context) {
         super(context);
@@ -105,6 +127,11 @@ public class VisibilityGraphView extends View {
         dx = dy = 0;
         this.apps = apps == null ? new ArrayList<>() : apps;
         this.observations = observations == null ? new ArrayList<>() : observations;
+        icons.clear();
+        nodePositions.clear();
+        for (var app : this.apps)
+            icons.put(app.getPackageName(), Ui.icon(getContext(), app.getPackageName()));
+        animateEdges();
         this.selectedPackage = selectedPackage;
         this.filterMode = filterMode == null ? FilterMode.ALL : filterMode;
         invalidate();
@@ -125,8 +152,8 @@ public class VisibilityGraphView extends View {
         float cy = h / 2f;
         canvas.translate(dx, dy);
         canvas.scale(zoom, zoom, cx, cy);
-        float orbit = Math.max(60f, Math.min(w, h) * 0.35f);
-        nodeRadius = Math.min(w, h) * 0.125f;
+        float orbit = Math.max(60f, Math.min(w, h) * 0.34f);
+        nodeRadius = Math.min(w, h) * 0.078f;
 
         nodePositions.clear();
         int count = apps.size();
@@ -146,35 +173,46 @@ public class VisibilityGraphView extends View {
             float[] dst = nodePositions.get(obs.getTargetPackage());
             if (src == null || dst == null) continue;
 
-            int color = colorForStatus(obs.getStatus());
-            edgePaint.setColor(color);
-            arrowPaint.setColor(color);
-            if (obs.getStatus() == VisibilityStatus.UNKNOWN
-                    || obs.getStatus() == VisibilityStatus.NOT_CHECKED) {
-                edgePaint.setStrokeWidth(3f);
-            } else {
-                edgePaint.setStrokeWidth(5f);
-            }
-            drawArrow(canvas, src[0], src[1], dst[0], dst[1], nodeRadius);
+            edgePaint.setColor(0xff60e3bf);
+            arrowPaint.setColor(0xff60e3bf);
+            edgePaint.setStrokeWidth(nodeRadius * .075f);
+            edgePaint.setPathEffect(
+                    new android.graphics.DashPathEffect(
+                            new float[] {Ui.dp(getContext(), 6), Ui.dp(getContext(), 4)}, -dash));
+            drawArrow(canvas, src[0], src[1], dst[0], dst[1], nodeRadius * 1.15f);
         }
-
-        // Draw nodes on top
-        for (AppInfo app : apps) {
-            float[] pos = nodePositions.get(app.getPackageName());
-            if (pos == null) continue;
-            nodePaint.setColor(colorForCategory(app.getCategory()));
-            canvas.drawCircle(pos[0], pos[1], nodeRadius, nodePaint);
-
-            if (app.getPackageName().equals(selectedPackage)) {
-                nodeStrokePaint.setColor(Color.parseColor("#0F172A"));
-                nodeStrokePaint.setStrokeWidth(8f);
-                canvas.drawCircle(pos[0], pos[1], nodeRadius + 4f, nodeStrokePaint);
-            }
-
-            String shortLabel = app.getLabel().replace("Demo ", "");
-            textPaint.setTextSize(nodeRadius * .42f);
-            if (shortLabel.length() > 7) shortLabel = shortLabel.substring(0, 6) + "…";
-            canvas.drawText(shortLabel, pos[0], pos[1] + 9f, textPaint);
+        for (var app : apps) {
+            var pos = nodePositions.get(app.getPackageName());
+            float x = pos[0], y = pos[1];
+            boolean center = app.getPackageName().equals(selectedPackage);
+            float radius = nodeRadius * (center ? 1.12f : .92f);
+            nodePaint.setColor(center ? 0x3536ffc7 : 0x2432edba);
+            canvas.drawCircle(x, y, radius * 1.24f, nodePaint);
+            nodePaint.setColor(0xff112c24);
+            canvas.drawCircle(x, y, radius, nodePaint);
+            nodeStrokePaint.setStrokeWidth(radius * .065f);
+            nodeStrokePaint.setColor(center ? 0xff4ce7b8 : 0xff35836e);
+            canvas.drawCircle(x, y, radius, nodeStrokePaint);
+            var icon = icons.get(app.getPackageName());
+            float d = radius * .89f;
+            icon.setBounds((int) (x - d), (int) (y - d), (int) (x + d), (int) (y + d));
+            icon.draw(canvas);
+            textPaint.setTextSize(nodeRadius * .47f);
+            String label = app.getLabel();
+            int n = textPaint.breakText(label, true, nodeRadius * 3, null);
+            if (n < label.length()) label = label.substring(0, n) + "…";
+            float ty = y + radius + nodeRadius * .57f,
+                    half = textPaint.measureText(label) / 2 + nodeRadius * .16f;
+            nodePaint.setColor(0xef061e17);
+            canvas.drawRoundRect(
+                    x - half,
+                    ty - nodeRadius * .47f,
+                    x + half,
+                    ty + nodeRadius * .16f,
+                    8,
+                    8,
+                    nodePaint);
+            canvas.drawText(label, x, ty, textPaint);
         }
     }
 
@@ -201,8 +239,8 @@ public class VisibilityGraphView extends View {
 
         canvas.drawLine(startX, startY, endX, endY, edgePaint);
 
-        float arrowLen = 20f;
-        float arrowHalfW = 10f;
+        float arrowLen = radius * .36f;
+        float arrowHalfW = radius * .20f;
         float px = -uy;
         float py = ux;
 
@@ -214,28 +252,13 @@ public class VisibilityGraphView extends View {
         canvas.drawPath(path, arrowPaint);
     }
 
-    private int colorForStatus(VisibilityStatus status) {
-        if (status == VisibilityStatus.VISIBLE) return Color.parseColor("#DC2626");
-        if (status == VisibilityStatus.NOT_VISIBLE) return Color.parseColor("#64748B");
-        if (status == VisibilityStatus.UNKNOWN) return Color.parseColor("#D97706");
-        return Color.parseColor("#94A3B8");
-    }
-
-    private int colorForCategory(String category) {
-        if (category == null) return Color.parseColor("#475569");
-        String lower = category.toLowerCase();
-        if (lower.contains("health")) return Color.parseColor("#991B1B");
-        if (lower.contains("finance") || lower.contains("dating"))
-            return Color.parseColor("#B45309");
-        if (lower.contains("social") || lower.contains("communication"))
-            return Color.parseColor("#1D4ED8");
-        if (lower.contains("shop") || lower.contains("entertainment"))
-            return Color.parseColor("#0F766E");
-        return Color.parseColor("#334155");
-    }
-
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN)
+            getParent().requestDisallowInterceptTouchEvent(true);
+        if (event.getActionMasked() == MotionEvent.ACTION_UP
+                || event.getActionMasked() == MotionEvent.ACTION_CANCEL)
+            getParent().requestDisallowInterceptTouchEvent(false);
         gesture.onTouchEvent(event);
         float x = event.getX(), y = event.getY();
         if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
@@ -282,7 +305,7 @@ public class VisibilityGraphView extends View {
                 if (src == null || dst == null) continue;
                 float mx = (src[0] + dst[0]) / 2f;
                 float my = (src[1] + dst[1]) / 2f;
-                if (Math.hypot(tx - mx, ty - my) <= 32f) {
+                if (Math.hypot(tx - mx, ty - my) <= nodeRadius * .65f) {
                     if (selectionListener != null) {
                         selectionListener.onEdgeSelected(obs);
                     }

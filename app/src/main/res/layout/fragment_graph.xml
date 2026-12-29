@@ -1,81 +1,118 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" ?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="12dp">
-
-    <LinearLayout
+    android:layout_height="match_parent">
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/btn_filter_all"
-            android:layout_width="0dp"
+        android:background="@color/bg_surface"
+        android:stateListAnimator="@null"
+        app:elevation="0dp">
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:text="@string/filter_all"
-            android:textSize="12sp" />
-
-        <Button
-            android:id="@+id/btn_filter_outgoing"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:text="@string/filter_outgoing"
-            android:textSize="12sp" />
-
-        <Button
-            android:id="@+id/btn_filter_incoming"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/filter_incoming"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="@string/legend_text"
-        android:textColor="@color/text_secondary"
-        android:textSize="11sp" />
-
-    <com.consentwise.app.ui.VisibilityGraphView
-        android:id="@+id/visibility_graph_view"
-        android:layout_width="match_parent"
-        android:layout_height="190dp"
-        android:layout_marginTop="6dp"
-        android:background="@color/card_bg" />
-
-    <TextView
-        android:id="@+id/tv_graph_selection"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:background="@color/card_bg"
-        android:padding="8dp"
-        android:text="Up to 6 peers · tap nodes or arrows, pinch to zoom, drag to pan."
-        android:textColor="@color/text_primary"
-        android:textSize="12sp" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="4dp"
-        android:text="All checks in this direction"
-        android:textColor="@color/text_secondary"
-        android:textSize="12sp"
-        android:textStyle="bold" />
-
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            app:layout_scrollFlags="scroll|enterAlways">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="24sp"
+                android:textColor="@color/text_primary"
+                android:fontFamily="@font/manrope"
+                android:fontVariationSettings="'wght' 800"
+                android:text="App connections"/>
+            <Space android:layout_width="4dp" android:layout_height="4dp"/>
+            <TextView
+                android:id="@+id/tv_graph_selection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="@color/text_secondary"
+                android:fontFamily="@font/manrope"
+                android:fontVariationSettings="'wght' 500"/>
+            <Space android:layout_width="12dp" android:layout_height="12dp"/>
+            <LinearLayout
+                android:id="@+id/filters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/btn_filter_all"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/cw_soft"
+                    android:minWidth="0dp"
+                    android:minHeight="48dp"
+                    android:padding="3dp"
+                    android:textSize="13sp"
+                    android:textAllCaps="false"
+                    android:text="All"/>
+                <Space android:layout_width="4dp" android:layout_height="4dp"/>
+                <Button
+                    android:id="@+id/btn_filter_outgoing"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/cw_soft"
+                    android:minWidth="0dp"
+                    android:minHeight="48dp"
+                    android:padding="3dp"
+                    android:textSize="13sp"
+                    android:textAllCaps="false"
+                    android:text="Can see"/>
+                <Space android:layout_width="4dp" android:layout_height="4dp"/>
+                <Button
+                    android:id="@+id/btn_filter_incoming"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/cw_soft"
+                    android:minWidth="0dp"
+                    android:minHeight="48dp"
+                    android:padding="3dp"
+                    android:textSize="13sp"
+                    android:textAllCaps="false"
+                    android:text="Seen by"/>
+            </LinearLayout>
+            <Space android:layout_width="9dp" android:layout_height="9dp"/>
+            <com.consentwise.app.ui.VisibilityGraphView
+                android:id="@+id/visibility_graph_view"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:background="@drawable/cw_map"
+                android:contentDescription="Connections map. All connections are listed below."/>
+            <Space android:layout_width="8dp" android:layout_height="8dp"/>
+            <TextView
+                android:id="@+id/map_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="@color/text_secondary"
+                android:fontFamily="@font/manrope"
+                android:fontVariationSettings="'wght' 500"/>
+            <Space android:layout_width="10dp" android:layout_height="10dp"/>
+            <TextView
+                android:id="@+id/group_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="17sp"
+                android:textColor="@color/text_primary"
+                android:fontFamily="@font/manrope"
+                android:fontVariationSettings="'wght' 800"/>
+            <Space android:layout_width="9dp" android:layout_height="9dp"/>
+        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_edges"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-</LinearLayout>
+        android:layout_height="match_parent"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="12dp"
+        android:clipToPadding="false"
+        app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"/>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

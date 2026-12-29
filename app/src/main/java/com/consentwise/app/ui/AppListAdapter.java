@@ -54,36 +54,21 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         AppInfo app = apps.get(position);
         holder.label.setText(app.getLabel());
-        try {
-            var icon =
-                    holder.label
-                            .getContext()
-                            .getPackageManager()
-                            .getApplicationIcon(app.getPackageName());
-            int size = (int) (28 * holder.label.getResources().getDisplayMetrics().density);
-            icon.setBounds(0, 0, size, size);
-            holder.label.setCompoundDrawablePadding(size / 3);
-            holder.label.setCompoundDrawablesRelative(icon, null, null, null);
-        } catch (Exception e) {
-            holder.label.setCompoundDrawablesRelative(null, null, null, null);
-        }
-        holder.pkg.setText(app.getPackageName() + "  (v" + app.getVersionCode() + ")");
-        holder.category.setText(app.getCategory());
-
-        AssessmentResult assessment = assessmentMap.get(app.getPackageName());
-        if (assessment != null && assessment.getScore() != null) {
-            holder.score.setText(
-                    (Exposure.VERSION.equals(assessment.getRulesVersion())
-                                    ? "Visibility: "
-                                    : "Legacy score: ")
-                            + Exposure.percent(assessment.getScore())
-                            + (assessment.getResolvedCount() < assessment.getEligibleCount()
-                                    ? " (partial)"
-                                    : ""));
-        } else {
-            holder.score.setText(assessment == null ? "Scan →" : "Visibility unavailable");
-        }
-
+        holder.icon.setImageDrawable(Ui.icon(holder.label.getContext(), app.getPackageName()));
+        var a = assessmentMap.get(app.getPackageName());
+        boolean current =
+                a != null && Exposure.VERSION.equals(a.getRulesVersion()) && a.getScore() != null;
+        holder.category.setText(
+                current
+                        ? Math.round(a.getScore() * a.getResolvedCount() / 100)
+                                + " of "
+                                + a.getResolvedCount()
+                                + " checked apps visible"
+                                + (a.getResolvedCount() < a.getEligibleCount() ? " · partial" : "")
+                        : "Tap to scan");
+        holder.score.setText(current ? Exposure.percent(a.getScore()) : "");
+        holder.bar.setVisibility(current ? View.VISIBLE : View.GONE);
+        if (current) holder.bar.setProgress((int) Math.round(a.getScore() * 10));
         holder.itemView.setOnClickListener(
                 v -> {
                     if (listener != null) listener.onAppClick(app);
@@ -97,14 +82,16 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         final TextView label;
-        final TextView pkg;
+        final android.widget.ImageView icon;
+        final android.widget.ProgressBar bar;
         final TextView category;
         final TextView score;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             label = itemView.findViewById(R.id.tv_app_label);
-            pkg = itemView.findViewById(R.id.tv_app_package);
+            icon = itemView.findViewById(R.id.app_icon);
+            bar = itemView.findViewById(R.id.visibility_bar);
             category = itemView.findViewById(R.id.tv_app_category);
             score = itemView.findViewById(R.id.tv_app_score);
         }

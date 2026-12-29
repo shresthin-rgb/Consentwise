@@ -15,13 +15,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.consentwise.app.R;
-import com.consentwise.app.model.ScanRecord;
 import com.consentwise.app.model.ScanResult;
 import com.consentwise.app.viewmodel.PrivacyViewModel;
-
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 
 public class HistoryFragment extends Fragment {
 
@@ -54,12 +49,15 @@ public class HistoryFragment extends Fragment {
                                 new androidx.appcompat.app.AlertDialog.Builder(requireContext())
                                         .setTitle("Clear local data?")
                                         .setMessage(
-                                                "This deletes saved scans, manifest reports and the"
-                                                    + " change log. Future checks rebuild the"
-                                                    + " index.")
+                                                "This deletes saved scans, app reports and the"
+                                                        + " change log. Future checks rebuild the"
+                                                        + " app list.")
                                         .setNegativeButton("Cancel", null)
                                         .setPositiveButton("Clear", (d, i) -> viewModel.erase())
                                         .show());
+        Button clear = view.findViewById(R.id.erase_local);
+        clear.setTextColor(0xffffa599);
+        clear.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xff352421));
         adapter = new HistoryChangeAdapter();
         rvChanges.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvChanges.setAdapter(adapter);
@@ -72,12 +70,13 @@ public class HistoryFragment extends Fragment {
                             String[] labels = new String[history.size()];
                             for (int i = 0; i < labels.length; i++) {
                                 var row = history.get(i);
+                                String id = row.scope.replaceFirst("^.* / ", "");
                                 labels[i] =
-                                        row.scope
+                                        Ui.label(viewModel.inventory.getValue(), id)
                                                 + " · "
-                                                + row.completionStatus
+                                                + Ui.status(row.completionStatus)
                                                 + "\n"
-                                                + new Date(row.timestamp);
+                                                + Ui.time(row.timestamp);
                             }
                             new androidx.appcompat.app.AlertDialog.Builder(requireContext())
                                     .setTitle("Saved scans")
@@ -121,6 +120,13 @@ public class HistoryFragment extends Fragment {
                 .observe(
                         getViewLifecycleOwner(),
                         changes -> {
+                            var current = viewModel.getCurrentScan().getValue();
+                            tvEmpty.setText(
+                                    current == null
+                                            ? "Select an app on Home to start your history."
+                                            : viewModel.getPreviousScan().getValue() == null
+                                                    ? "Scan this app again to compare results."
+                                                    : "No changes found in comparable checks.");
                             if (changes == null || changes.isEmpty()) {
                                 tvEmpty.setVisibility(View.VISIBLE);
                                 rvChanges.setVisibility(View.GONE);
@@ -135,32 +141,23 @@ public class HistoryFragment extends Fragment {
     private void updateHeader(TextView tvSummary) {
         ScanResult curr = viewModel.getCurrentScan().getValue();
         ScanResult prev = viewModel.getPreviousScan().getValue();
-        SimpleDateFormat fmt = new SimpleDateFormat("MMM dd, HH:mm:ss", Locale.US);
-
+        adapter.names.clear();
         if (curr == null) {
-            tvSummary.setText("No scans recorded yet.");
+            tvSummary.setText("No scans saved yet.");
             return;
         }
-        ScanRecord cr = curr.getScanRecord();
-
-        if (prev == null) {
-            tvSummary.setText(
-                    "Current scan: "
-                            + cr.getScope()
-                            + " ("
-                            + fmt.format(new Date(cr.getTimestamp()))
-                            + ")\n"
-                            + "Scan the same app again to compare visibility changes.");
-        } else {
-            ScanRecord pr = prev.getScanRecord();
-
-            tvSummary.setText(
-                    "Comparing "
-                            + fmt.format(new Date(pr.getTimestamp()))
-                            + " -> "
-                            + cr.getScope()
-                            + "\nSelected: "
-                            + fmt.format(new Date(cr.getTimestamp())));
-        }
+        for (var app : curr.getApps()) adapter.names.put(app.getPackageName(), app.getLabel());
+        var r = curr.getScanRecord();
+        String id = r.getScope().replaceFirst("^.* / ", "");
+        tvSummary.setText(
+                Ui.label(curr.getApps(), id)
+                        + " · "
+                        + Ui.status(r.getCompletionStatus())
+                        + "\n"
+                        + Ui.time(r.getTimestamp())
+                        + (prev == null
+                                ? ""
+                                : "\nCompared with "
+                                        + Ui.time(prev.getScanRecord().getTimestamp())));
     }
 }

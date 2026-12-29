@@ -17,6 +17,7 @@ import java.util.List;
 
 public class HistoryChangeAdapter extends RecyclerView.Adapter<HistoryChangeAdapter.ViewHolder> {
 
+    final java.util.Map<String, String> names = new java.util.HashMap<>();
     private List<HistoryComparator.HistoryChange> items = new ArrayList<>();
 
     public void submitData(List<HistoryComparator.HistoryChange> list) {
@@ -36,14 +37,46 @@ public class HistoryChangeAdapter extends RecyclerView.Adapter<HistoryChangeAdap
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         HistoryComparator.HistoryChange c = items.get(position);
-        String title =
-                c.getTargetPackage().isEmpty()
-                        ? shortPkg(c.getSourcePackage())
-                        : shortPkg(c.getSourcePackage()) + " -> " + shortPkg(c.getTargetPackage());
+        String a = names.getOrDefault(c.getSourcePackage(), c.getSourcePackage()),
+                b = names.getOrDefault(c.getTargetPackage(), c.getTargetPackage());
+        String title = b.isEmpty() ? a : a + " → " + b;
         holder.pair.setText(title);
-        holder.type.setText(c.getChangeType().name());
-        holder.detail.setText(c.getDetail());
-
+        ((android.widget.ImageView) holder.itemView.findViewById(R.id.event_icon))
+                .setImageDrawable(Ui.icon(holder.itemView.getContext(), c.getSourcePackage()));
+        String summary =
+                switch (c.getChangeType()) {
+                    case NEWLY_VISIBLE -> "Can now discover this app";
+                    case REMOVED_VISIBILITY -> "Can no longer discover this app";
+                    case NEWLY_RESOLVED -> "Previously unverified check completed";
+                    case BECAME_UNKNOWN -> "Couldn’t verify this connection";
+                    case PERMISSION_CHANGED -> "Permission changed";
+                    case VERSION_CHANGED -> "App updated";
+                };
+        holder.type.setText(summary);
+        String detail =
+                switch (c.getChangeType()) {
+                    case NEWLY_VISIBLE -> a + " can now tell that " + b + " is installed.";
+                    case REMOVED_VISIBILITY -> a + " could find " + b + " in the earlier scan.";
+                    case NEWLY_RESOLVED ->
+                            c.getDetail().contains("-> NOT_VISIBLE")
+                                    ? b + " was not visible to " + a + "."
+                                    : b + " was visible to " + a + ".";
+                    case BECAME_UNKNOWN -> "Try another scan to check this connection.";
+                    case PERMISSION_CHANGED ->
+                            Ui.permission(
+                                            holder.itemView.getContext(),
+                                            c.getDetail().split(" · ")[0])
+                                    + " · "
+                                    + c.getDetail()
+                                            .substring(c.getDetail().indexOf(" · ") + 3)
+                                            .replace("GRANTED", "Allowed")
+                                            .replace("DENIED", "Not allowed")
+                                            .replace("UNKNOWN", "Unverified");
+                    case VERSION_CHANGED -> "The installed version changed between scans.";
+                };
+        holder.detail.setText(detail);
+        holder.itemView.setOnClickListener(
+                v -> Ui.sheet(v.getContext(), title, detail, c.getDetail()));
         int colorRes;
         switch (c.getChangeType()) {
             case NEWLY_VISIBLE:
@@ -68,11 +101,6 @@ public class HistoryChangeAdapter extends RecyclerView.Adapter<HistoryChangeAdap
     @Override
     public int getItemCount() {
         return items.size();
-    }
-
-    private String shortPkg(String pkg) {
-        int idx = pkg.lastIndexOf('.');
-        return idx >= 0 ? pkg.substring(idx + 1) : pkg;
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {

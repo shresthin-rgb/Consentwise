@@ -1,18 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary_blue">#1E3A8A</color>
-    <color name="primary_dark">#0F172A</color>
-    <color name="accent_teal">#0F766E</color>
-    <color name="bg_surface">#F8FAFC</color>
-    <color name="card_bg">#FFFFFF</color>
-    <color name="banner_demo_bg">#E1F3F1</color>
-    <color name="banner_demo_text">#135951</color>
-    <color name="text_primary">#0F172A</color>
-    <color name="text_secondary">#475569</color>
-
-    <!-- Distinct status colors: UNKNOWN must never look like NOT_VISIBLE -->
-    <color name="status_visible">#DC2626</color>
-    <color name="status_not_visible">#64748B</color>
-    <color name="status_unknown">#D97706</color>
-    <color name="status_not_checked">#94A3B8</color>
+    <color name="primary_blue">#31DFB7</color>
+    <color name="primary_dark">#050E0C</color>
+    <color name="accent_teal">#58E6C2</color>
+    <color name="bg_surface">#050E0C</color>
+    <color name="card_bg">#10211B</color>
+    <color name="banner_demo_bg">#12372D</color>
+    <color name="banner_demo_text">#8BEBCE</color>
+    <color name="text_primary">#F4FAF8</color>
+    <color name="text_secondary">#A8C4BB</color>
+    <color name="status_visible">#55E8C1</color>
+    <color name="status_not_visible">#BDCEC7</color>
+    <color name="status_unknown">#FFCD84</color>
+    <color name="status_not_checked">#B3C6BF</color>
 </resources>

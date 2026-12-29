@@ -68,6 +68,15 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    void showOutgoing() {
+        var graph = new GraphFragment();
+        Bundle args = new Bundle();
+        args.putBoolean("outgoing", true);
+        graph.setArguments(args);
+        bottomNav.getMenu().findItem(R.id.nav_graph).setChecked(true);
+        loadFragment(graph);
+    }
+
     public void navigateToTab(int menuItemId) {
         if (bottomNav != null) {
             bottomNav.setSelectedItemId(menuItemId);
@@ -77,6 +86,7 @@ public class MainActivity extends AppCompatActivity {
     private boolean loadFragment(@NonNull Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
+                .setTransition(androidx.fragment.app.FragmentTransaction.TRANSIT_FRAGMENT_FADE)
                 .replace(R.id.fragment_container, fragment)
                 .commit();
         return true;

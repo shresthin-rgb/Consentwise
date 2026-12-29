@@ -1,11 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.ConsentWise" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Theme.ConsentWise" parent="Theme.MaterialComponents.NoActionBar">
         <item name="colorPrimary">@color/primary_blue</item>
-        <item name="colorPrimaryVariant">@color/primary_dark</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorOnPrimary">#03291F</item>
         <item name="colorSecondary">@color/accent_teal</item>
+        <item name="colorSurface">@color/card_bg</item>
+        <item name="colorOnSurface">@color/text_primary</item>
         <item name="android:colorBackground">@color/bg_surface</item>
         <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:navigationBarColor">@color/primary_dark</item>
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="fontFamily">@font/manrope</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+    <style name="NavLabel" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">@font/manrope</item>
+    </style>
+    <style name="NavPill">
+        <item name="android:width">56dp</item>
+        <item name="android:height">30dp</item>
+        <item name="android:color">#195342</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MaterialComponents.SmallComponent</item>
     </style>
 </resources>

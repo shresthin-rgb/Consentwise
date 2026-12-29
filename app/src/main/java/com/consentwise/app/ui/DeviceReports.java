@@ -24,7 +24,7 @@ final class DeviceReports {
 
     static void menu(Activity a) {
         new AlertDialog.Builder(a)
-                .setTitle("Manifest analysis")
+                .setTitle("App information")
                 .setItems(
                         new String[] {
                             "Installed apps",
@@ -51,7 +51,7 @@ final class DeviceReports {
         panel.setPadding(pad, pad / 2, pad, 0);
         CheckBox background = new CheckBox(a), alerts = new CheckBox(a);
         background.setText("Check about every 12 hours");
-        alerts.setText("Notify me of changed declarations");
+        alerts.setText("Notify me when app requests change");
         background.setChecked(prefs.getBoolean("background", false));
         alerts.setChecked(
                 prefs.getBoolean("alerts", false)
@@ -62,7 +62,7 @@ final class DeviceReports {
         TextView hint = new TextView(a);
         hint.setText(
                 "Opening ConsentWise always checks for updates. Android may delay background work."
-                    + " Only visible apps are checked. Reports stay on this device.");
+                        + " Only visible apps are checked. Reports stay on this device.");
         panel.addView(hint);
         new AlertDialog.Builder(a)
                 .setTitle("Update preferences")
@@ -135,7 +135,7 @@ final class DeviceReports {
                                             changes
                                                     ? "No changes recorded since the first check."
                                                     : "Refresh apps to collect available"
-                                                          + " manifests.");
+                                                            + " manifests.");
                                 else
                                     dialog.setItems(
                                             labels.toArray(new String[0]),
@@ -161,8 +161,8 @@ final class DeviceReports {
             if (r.body == null)
                 text.append(
                         "\n\n"
-                            + "Manifest unavailable. You can still try a live visibility and"
-                            + " permission scan.");
+                                + "Manifest unavailable. You can still try a live visibility and"
+                                + " permission scan.");
             else {
                 var m = new JSONObject(r.body);
                 text.append("\nAPK files read · ")
