@@ -166,6 +166,7 @@ public class AppDetailsFragment extends Fragment {
             value.setGravity(Gravity.CENTER);
             value.setTextSize(19);
             value.setTextColor(0xfff4faf8);
+            value.setMaxLines(1);
             value.setText(Exposure.percent(counts.rate()));
             value.setAutoSizeTextTypeUniformWithConfiguration(
                     10, 21, 1, android.util.TypedValue.COMPLEX_UNIT_SP);

@@ -11,6 +11,15 @@ import java.util.*;
 public final class Classifier {
     public static final String PREFIX = "Estimated: ";
     private final Map<String, List<Set<String>>> profiles = new TreeMap<>();
+    private record Signature(Set<String> required, Set<String> hints) {
+        boolean matches(Set<String> permissions, Set<String> queries) {
+            return permissions.containsAll(required)
+                    && (hints.isEmpty() || !Collections.disjoint(hints, queries));
+        }
+    }
+
+    private final Map<String, List<Signature>> signatures = new HashMap<>();
+    private final Set<String> permissionTerms = new HashSet<>(), queryTerms = new HashSet<>();
     private final double minimum, margin;
 
     public Classifier(InputStream input) throws IOException, JSONException {
@@ -34,15 +43,31 @@ public final class Classifier {
                             tokens(a.getString(0)),
                             new HashSet<>(Arrays.asList(a.getString(1).split(" "))),
                             tokens(a.getString(2))));
+            permissionTerms.addAll(profiles.get(key).get(1));
+            queryTerms.addAll(profiles.get(key).get(2));
+            JSONObject rules = json.optJSONObject("signatures");
+            if (rules == null || !rules.has(key)) continue;
+            JSONArray alternatives = rules.getJSONArray(key);
+            for (int i = 0; i < alternatives.length(); i++) {
+                JSONArray rule = alternatives.getJSONArray(i);
+                Set<String> required = Set.of(rule.getString(0).split(" "));
+                Set<String> hints = tokens(rule.getString(1));
+                if (required.size() < 2 || !profiles.get(key).get(1).containsAll(required)
+                        || !profiles.get(key).get(2).containsAll(hints))
+                    throw new JSONException("Invalid category signature for " + key);
+                signatures.computeIfAbsent(key, ignored -> new ArrayList<>())
+                        .add(new Signature(required, hints));
+            }
         }
     }
 
     static Set<String> tokens(String input) {
         Set<String> terms = new HashSet<>();
         for (String word :
-                input.replaceAll("([a-z])([A-Z])", "$1 $2")
+                java.text.Normalizer.normalize(input, java.text.Normalizer.Form.NFKC)
+                        .replaceAll("([\\p{Ll}])([\\p{Lu}])", "$1 $2")
                         .toLowerCase(Locale.ROOT)
-                        .split("[^a-z0-9_]+")) {
+                        .split("[^\\p{L}\\p{M}\\p{N}_]+")) {
             if (word.length() > 1
                     && !Set.of("com", "org", "net", "android", "app", "action", "intent")
                             .contains(word)) terms.add(word);
@@ -62,27 +87,48 @@ public final class Classifier {
         Set<String> names = tokens(app.getLabel() + " " + app.getPackageName());
         Set<String> queries = new HashSet<>();
         for (String intent : intents) queries.addAll(tokens(intent));
-        List<Set<String>> features = List.of(names, permissions, queries);
+        Set<String> relevant = new HashSet<>(permissions);
+        relevant.retainAll(permissionTerms);
+        queries.retainAll(queryTerms);
+
+        // Synonyms vote once per category, regardless of the number of translations.
+        Set<String> named = new HashSet<>();
+        for (var row : profiles.entrySet())
+            if (!Collections.disjoint(names, row.getValue().get(0))) named.add(row.getKey());
+
+        if (named.isEmpty()) {
+            Set<String> supported = new HashSet<>();
+            // A query alone describes another app. Require a specific permission bundle.
+            for (var row : signatures.entrySet()) {
+                if (row.getValue().stream().anyMatch(rule -> rule.matches(relevant, queries)))
+                    supported.add(row.getKey());
+            }
+            if (supported.size() != 1) return "Unknown";
+            String candidate = supported.iterator().next();
+            var profile = profiles.get(candidate);
+            double score = jaccard(relevant, profile.get(1));
+            if (!queries.isEmpty()) score = (score + jaccard(queries, profile.get(2))) / 2;
+            return score >= minimum ? PREFIX + candidate : "Unknown";
+        }
+
         String best = "Unknown";
         double first = 0, second = 0;
-        for (var row : profiles.entrySet()) {
-            int used = 0, hits = 0;
-            double sum = 0;
-            for (int i = 0; i < features.size(); i++) {
-                var f = features.get(i);
-                if (f.isEmpty()) continue;
-                double s = jaccard(f, row.getValue().get(i));
-                if (s > 0) hits++;
-                sum += s;
-                used++;
-            }
-            // Queries describe other apps' abilities. Require a matching name as well.
-            if (hits < 2 || Collections.disjoint(names, row.getValue().get(0))) continue;
-            double score = sum / used;
+        for (String key : named) {
+            // Hardware helpers use the camera without offering a photography feature.
+            if (key.equals("Photography")
+                    && !Collections.disjoint(names, Set.of("sensor", "factory", "diagnostic", "proxy"))
+                    && Collections.disjoint(names, Set.of("gallery", "photos", "photography")))
+                continue;
+            var profile = profiles.get(key);
+            double permissionScore = jaccard(relevant, profile.get(1));
+            double queryScore = jaccard(queries, profile.get(2));
+            if (permissionScore == 0 && queryScore == 0) continue;
+            int used = 1 + (relevant.isEmpty() ? 0 : 1) + (queries.isEmpty() ? 0 : 1);
+            double score = (jaccard(named, Set.of(key)) + permissionScore + queryScore) / used;
             if (score > first) {
                 second = first;
                 first = score;
-                best = row.getKey();
+                best = key;
             } else second = Math.max(second, score);
         }
         return first >= minimum && first - second >= margin ? PREFIX + best : "Unknown";
