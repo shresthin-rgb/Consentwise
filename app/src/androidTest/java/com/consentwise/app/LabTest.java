@@ -69,13 +69,12 @@ public class LabTest {
             boolean visible = c.getPackageManager().canPackageQuery(BASE, a.getPackageName());
             assertEquals(visible, graph.getOutgoingFor(BASE).contains(a.getPackageName()));
             assertEquals(visible, graph.getIncomingFor(a.getPackageName()).contains(BASE));
-            int w = Rules.weights.getOrDefault(a.getCategory(), 0);
-            total += w;
-            if (visible) seen += w;
+            total++;
+            if (visible) seen++;
         }
         var score = Rules.assess(src, apps, graph, "qa");
         report("Target=" + graph.getOutgoingFor(BASE).contains(TARGET)
-                + " weights=" + seen + "/" + total + " score=" + score.getScore());
+                + " visible=" + seen + "/" + total + " score=" + score.getScore());
         if (total > 0) assertEquals(100.0 * seen / total, score.getScore(), 0.00001);
         else assertNull(score.getScore());
         if (base.version % 2 == 0) {

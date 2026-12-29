@@ -10,10 +10,15 @@ import java.util.List;
 
 /**
  * Plug-in contract for Member 2 (Privacy Intelligence). Correlates Member 1 observations with
- * static manifest evidence, builds the directed graph, and computes weighted exposure assessments.
+ * static manifest evidence, builds the directed graph, and computes visibility assessments.
  */
 public interface PrivacyIntelligenceEngine {
     List<ManifestEvidence> loadManifestEvidence(List<AppInfo> apps);
+
+    default List<AppInfo> classify(
+            List<AppInfo> apps, List<com.consentwise.app.model.PermissionInfo> permissions) {
+        return apps;
+    }
 
     GraphResult buildGraph(List<VisibilityObservation> observations);
 

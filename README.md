@@ -1,8 +1,10 @@
-# ConsentWise 2.0
+# ConsentWise 2.1
 
 ConsentWise reads Android app declarations on the phone and checks which installed packages can discover one another. It combines a Java 17 scanner, Android XML views, a Room database and optional WorkManager checks. Android 13 or newer is required.
 
-## Downloads and verification
+## Current source and archived builds
+
+Build 2.1 from source to use the new visibility report. The prebuilt files, hashes and device QA below belong to 2.0. A fresh scan uses the new maths. Existing saved reports retain a legacy label.
 
 [Android debug APK](https://github.com/shresthin-rgb/Consentwise/raw/main/deliverables/ConsentWise-debug.apk) | [Source snapshot](https://github.com/shresthin-rgb/Consentwise/raw/main/deliverables/ConsentWise-source.zip) | [Lab and instrumentation kit](https://github.com/shresthin-rgb/Consentwise/raw/main/deliverables/ConsentWise-lab.zip) | [SHA-256 checksums](deliverables/SHA256SUMS.txt)
 
@@ -25,7 +27,7 @@ The Samsung API 33 run passed 10 instrumentation tests. The host suite passed 21
 - Room schema 2 adds a manifest cache and a journal of the latest 200 events. Existing scan tables are retained. The cache uses version, install/update times and file paths to detect changes. It stores the last complete baseline separately so an inaccessible split cannot produce a false list of removed declarations. Partial and unavailable reports retry after an hour or when package metadata changes. Very large, unsupported or inaccessible manifests can be unavailable. A missing package is marked as no longer visible because removal and filtering can look identical.
 - Startup, foreground return, manual refresh and a runtime package receiver reconcile the inventory. Optional WorkManager checks run even when the screen is closed, subject to system scheduling. New and changed packages are parsed. Old snapshots stay dated. When an inventory refresh detects changes, the most recently scanned app is rechecked in both directions if still available. Select another app to refresh its graph. A permission toggle alone does not change a manifest. Rescan to read current grants.
 - Intelligence treats installer, package, intent, provider and broad visibility facts as possible explanations. Only Android canPackageQuery results create edges. Unknown and cancelled checks stay separate. Android 14+ supports batched outgoing checks. Results cover the inventoried sample only.
-- The experimental exposure ratio divides the sum of visible classified target weights by the sum for all resolved classified targets. Utilities have weight 1, shopping/media 2, social/chat 3, finance/dating 4 and health 5. Unclassified targets are excluded. Zero denominator means unavailable. This is not a probability of harm.
+- [Visibility calculations](VISIBILITY.md) include every resolved peer, including unclassified apps. The report shows counts, coverage, bounds, category lift and distribution distance. A permission grant is independent of package discoverability.
 - No internet permission, third-party APK copies, backend, root, accessibility service or emulator is required. WorkManager contributes scheduling permissions. Inventory and scan data are sensitive. Use an authorized test phone. Debug builds are intended for development.
 - **Example APK reports** contains only the three previously extracted metadata examples. They are separate from installed-app evidence. The optional Python 3.11 helper in tools uses SDK aapt for independent checks. It is not part of normal scanning.
 

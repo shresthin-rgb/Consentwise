@@ -4,6 +4,7 @@ import static com.consentwise.app.model.VisibilityStatus.*;
 
 import android.content.Context;
 import android.content.pm.PackageInfo;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
 
@@ -28,6 +29,21 @@ public final class DeviceScanner implements ScannerEngine {
         this.progress = progress;
     }
 
+    private static String category(int category) {
+        return switch (category) {
+            case ApplicationInfo.CATEGORY_GAME -> "Games";
+            case ApplicationInfo.CATEGORY_AUDIO -> "Audio";
+            case ApplicationInfo.CATEGORY_VIDEO -> "Video";
+            case ApplicationInfo.CATEGORY_IMAGE -> "Photography";
+            case ApplicationInfo.CATEGORY_SOCIAL -> "Social";
+            case ApplicationInfo.CATEGORY_NEWS -> "News";
+            case ApplicationInfo.CATEGORY_MAPS -> "Navigation";
+            case ApplicationInfo.CATEGORY_PRODUCTIVITY -> "Productivity";
+            case ApplicationInfo.CATEGORY_ACCESSIBILITY -> "Accessibility";
+            default -> "Unknown";
+        };
+    }
+
     public List<AppInfo> scanInstalledApps() {
         List<AppInfo> list = new ArrayList<>();
         for (PackageInfo p : pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(0))) {
@@ -42,7 +58,7 @@ public final class DeviceScanner implements ScannerEngine {
                             p.packageName,
                             label,
                             p.getLongVersionCode(),
-                            Rules.category(p.packageName, p.applicationInfo.category),
+                            category(p.applicationInfo.category),
                             p.lastUpdateTime));
         }
         list.sort(Comparator.comparing(AppInfo::getLabel, String.CASE_INSENSITIVE_ORDER));

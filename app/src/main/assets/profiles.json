@@ -1,0 +1,11 @@
+{
+  "minimum": 0.20, "margin": 0.10,
+  "profiles": {
+    "Communication": ["chat messenger messaging calls dialer", "RECORD_AUDIO READ_CONTACTS CAMERA CALL_PHONE", "sendto dial tel sms smsto"],
+    "Health": ["fitness health workout pedometer", "BODY_SENSORS ACTIVITY_RECOGNITION READ_HEART_RATE READ_STEPS", "health fitness"],
+    "Navigation": ["maps navigation navigator gps", "ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION", "geo navigate"],
+    "Finance": ["bank banking payments wallet finance", "RECEIVE_SMS READ_SMS", "upi pay"],
+    "Photography": ["camera photography photos gallery", "CAMERA READ_MEDIA_IMAGES", "image_capture image"],
+    "Calendar": ["calendar planner scheduling", "READ_CALENDAR WRITE_CALENDAR", "calendar"]
+  }
+}

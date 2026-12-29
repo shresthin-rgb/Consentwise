@@ -9,13 +9,13 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.consentwise.app.R;
+import com.consentwise.app.assessment.Exposure;
 import com.consentwise.app.model.AppInfo;
 import com.consentwise.app.model.AssessmentResult;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHolder> {
@@ -73,9 +73,15 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
         AssessmentResult assessment = assessmentMap.get(app.getPackageName());
         if (assessment != null && assessment.getScore() != null) {
             holder.score.setText(
-                    String.format(Locale.US, "Exposure: %.0f%%", assessment.getScore()));
+                    (Exposure.VERSION.equals(assessment.getRulesVersion())
+                                    ? "Visibility: "
+                                    : "Legacy score: ")
+                            + Exposure.percent(assessment.getScore())
+                            + (assessment.getResolvedCount() < assessment.getEligibleCount()
+                                    ? " (partial)"
+                                    : ""));
         } else {
-            holder.score.setText(assessment == null ? "Scan →" : "Exposure unavailable");
+            holder.score.setText(assessment == null ? "Scan →" : "Visibility unavailable");
         }
 
         holder.itemView.setOnClickListener(

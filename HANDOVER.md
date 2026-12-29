@@ -1,3 +1,7 @@
+## 2.1 source update
+
+See [VISIBILITY.md](VISIBILITY.md) for the new scoring and classification. The remaining handover, QA evidence and binaries describe 2.0.
+
 # ConsentWise 2.0 • Engineering handover
 
 **Current checkpoint** Read section 9 and QA-REPORT.md first. Sections 1 through 8 describe the earlier session. The Samsung is already at lab v4. Do not repeat the fresh installation or downgrade.

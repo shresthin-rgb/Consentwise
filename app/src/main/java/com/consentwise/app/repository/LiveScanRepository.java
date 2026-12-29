@@ -3,6 +3,7 @@ package com.consentwise.app.repository;
 import android.content.Context;
 import android.os.Build;
 
+import com.consentwise.app.assessment.Rules;
 import com.consentwise.app.database.AppDatabase;
 import com.consentwise.app.database.ApplicationEntity;
 import com.consentwise.app.database.AssessmentEntity;
@@ -50,12 +51,14 @@ public class LiveScanRepository implements ScanRepository {
                                         new IllegalStateException(
                                                 "App unavailable. Refresh the list."));
         List<PermissionInfo> permissions = scanner.scanPermissions(apps);
-        permissions.removeIf(row -> !row.getPackageName().equals(focus));
+
         List<VisibilityObservation> observations = scanner.verifyVisibility(scanId, focus, apps);
 
         // MEMBER 2: Collect evidence, build graph and assess exposure.
         List<ManifestEvidence> evidence = intelligence.loadManifestEvidence(apps);
 
+        apps = intelligence.classify(apps, permissions);
+        permissions.removeIf(row -> !row.getPackageName().equals(focus));
         GraphResult graph = intelligence.buildGraph(observations);
 
         List<AssessmentResult> assessments =
@@ -233,10 +236,6 @@ public class LiveScanRepository implements ScanRepository {
             }
 
             List<VisibilityObservation> observations = new ArrayList<>();
-            java.util.Map<String, java.util.Set<String>> outgoing = new java.util.HashMap<>();
-            java.util.Map<String, java.util.Set<String>> incoming = new java.util.HashMap<>();
-            java.util.Map<String, VisibilityStatus> statuses = new java.util.HashMap<>();
-
             for (VisibilityCheckEntity v : dao.getVisibilityChecksForScan(scanId)) {
 
                 VisibilityStatus visibilityStatus;
@@ -254,20 +253,8 @@ public class LiveScanRepository implements ScanRepository {
                                 visibilityStatus,
                                 v.method,
                                 v.reason));
-
-                String key = GraphResult.pairKey(v.sourcePackage, v.targetPackage);
-                statuses.put(key, visibilityStatus);
-
-                if (visibilityStatus == VisibilityStatus.VISIBLE) {
-                    outgoing.computeIfAbsent(v.sourcePackage, k -> new java.util.HashSet<>())
-                            .add(v.targetPackage);
-
-                    incoming.computeIfAbsent(v.targetPackage, k -> new java.util.HashSet<>())
-                            .add(v.sourcePackage);
-                }
             }
-
-            GraphResult graph = new GraphResult(outgoing, incoming, statuses);
+            GraphResult graph = Rules.build(observations);
 
             List<ManifestEvidence> evidence = new ArrayList<>();
             for (EvidenceEntity e : dao.getEvidenceForScan(scanId)) {

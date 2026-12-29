@@ -1,7 +1,7 @@
 package com.consentwise.app.model;
 
 /**
- * Shared model owned by Member 2 representing weighted exposure and caveats. score is nullable when
+ * Versioned visibility assessment. Legacy rows retain their weighted score. Score is null when
  * the denominator is zero (unavailable).
  */
 public class AssessmentResult {

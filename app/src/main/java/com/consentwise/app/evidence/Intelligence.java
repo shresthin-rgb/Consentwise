@@ -4,9 +4,11 @@ import android.content.*;
 import android.content.pm.*;
 import android.net.Uri;
 
+import com.consentwise.app.assessment.Classifier;
 import com.consentwise.app.assessment.Rules;
 import com.consentwise.app.integration.PrivacyIntelligenceEngine;
 import com.consentwise.app.model.*;
+import com.consentwise.app.model.PermissionInfo;
 import com.consentwise.app.scanner.DeviceScanner;
 
 import org.json.*;
@@ -26,7 +28,45 @@ public final class Intelligence implements PrivacyIntelligenceEngine {
         scanner = s;
     }
 
+    private final Map<String, Set<String>> declared = new HashMap<>(), queries = new HashMap<>();
+
+    @Override
+    public List<AppInfo> classify(List<AppInfo> apps, List<PermissionInfo> permissions) {
+        Classifier classifier;
+        try {
+            classifier = new Classifier(context.getAssets().open("profiles.json"));
+        } catch (java.io.IOException | JSONException unavailable) {
+            return apps;
+        }
+        for (var permission : permissions)
+            if (permission.isRequested())
+                Classifier.addPermission(
+                        declared.computeIfAbsent(permission.getPackageName(), k -> new HashSet<>()),
+                        permission.getName());
+        List<AppInfo> result = new ArrayList<>();
+        for (var app : apps) {
+            String pkg = app.getPackageName();
+            String label =
+                    classifier.classify(
+                            app,
+                            declared.getOrDefault(pkg, Set.of()),
+                            queries.getOrDefault(pkg, Set.of()));
+            result.add(
+                    new AppInfo(
+                            pkg,
+                            app.getLabel(),
+                            app.getVersionCode(),
+                            label,
+                            app.getLastUpdateTime()));
+        }
+        declared.clear();
+        queries.clear();
+        return result;
+    }
+
     public List<ManifestEvidence> loadManifestEvidence(List<AppInfo> apps) {
+        declared.clear();
+        queries.clear();
         matched.clear();
         partial.clear();
         List<ManifestEvidence> rows = new ArrayList<>();
@@ -63,6 +103,12 @@ public final class Intelligence implements PrivacyIntelligenceEngine {
                 candidates.source = "Device manifest · " + record.status + " · " + record.checked;
                 matched.add(p);
                 if ("Partial".equals(record.status)) partial.add(p);
+                if (!partial.contains(p) && "Unknown".equals(app.getCategory())) {
+                    Classifier.readManifest(
+                            meta,
+                            declared.computeIfAbsent(p, k -> new HashSet<>()),
+                            queries.computeIfAbsent(p, k -> new HashSet<>()));
+                }
                 JSONArray packages = meta.getJSONArray("packages");
                 for (int i = 0; i < packages.length(); i++)
                     candidates.add(

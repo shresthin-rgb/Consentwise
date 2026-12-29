@@ -3,6 +3,7 @@ package com.consentwise.app.repository;
 import android.content.Context;
 import android.os.Build;
 
+import com.consentwise.app.assessment.Rules;
 import com.consentwise.app.database.AppDatabase;
 import com.consentwise.app.database.ApplicationEntity;
 import com.consentwise.app.database.AssessmentEntity;
@@ -23,11 +24,7 @@ import com.consentwise.app.model.VisibilityStatus;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -274,72 +271,16 @@ public class MockScanRepository implements ScanRepository, AppRepository {
                                 "synthetic-manifest.xml",
                                 "mock-sha256-003"));
 
-        Map<String, Set<String>> outgoing = new HashMap<>();
-        Map<String, Set<String>> incoming = new HashMap<>();
-        Map<String, VisibilityStatus> statusMap = new HashMap<>();
+        GraphResult graph = Rules.build(observations);
         int resolved = 0;
-        for (VisibilityObservation obs : observations) {
-            statusMap.put(
-                    GraphResult.pairKey(obs.getSourcePackage(), obs.getTargetPackage()),
-                    obs.getStatus());
-            if (obs.getStatus() == VisibilityStatus.VISIBLE
-                    || obs.getStatus() == VisibilityStatus.NOT_VISIBLE) {
+        for (var status : graph.getObservationStatuses().values()) {
+            if (status == VisibilityStatus.VISIBLE || status == VisibilityStatus.NOT_VISIBLE)
                 resolved++;
-            }
-            if (obs.getStatus() == VisibilityStatus.VISIBLE) {
-                outgoing.computeIfAbsent(obs.getSourcePackage(), k -> new HashSet<>())
-                        .add(obs.getTargetPackage());
-                incoming.computeIfAbsent(obs.getTargetPackage(), k -> new HashSet<>())
-                        .add(obs.getSourcePackage());
-            }
         }
-        GraphResult graph = new GraphResult(outgoing, incoming, statusMap);
-
-        Map<String, Integer> weights = new HashMap<>();
-        weights.put("com.example.cw.bank", 4);
-        weights.put("com.example.cw.health", 5);
-        weights.put("com.example.cw.chat", 3);
-        weights.put("com.example.cw.social", 3);
-        weights.put("com.example.cw.shop", 2);
-        weights.put("com.example.cw.utils", 1);
 
         List<AssessmentResult> assessments = new ArrayList<>();
         for (AppInfo app : apps) {
-            String pkg = app.getPackageName();
-            int resolvedWeight = 0;
-            int visibleWeight = 0;
-            int appResolved = 0;
-            int appEligible = 0;
-            for (VisibilityObservation obs : observations) {
-                if (!obs.getSourcePackage().equals(pkg)) continue;
-                appEligible++;
-                Integer w = weights.get(obs.getTargetPackage());
-                if (obs.getStatus() == VisibilityStatus.VISIBLE
-                        || obs.getStatus() == VisibilityStatus.NOT_VISIBLE) {
-                    appResolved++;
-                    if (w != null) {
-                        resolvedWeight += w;
-                        if (obs.getStatus() == VisibilityStatus.VISIBLE) {
-                            visibleWeight += w;
-                        }
-                    }
-                }
-            }
-            Double score = resolvedWeight > 0 ? (visibleWeight * 100.0) / resolvedWeight : null;
-            double coverage = appEligible > 0 ? (appResolved * 100.0) / appEligible : 0.0;
-            int selfWeight = weights.getOrDefault(pkg, 0);
-            assessments.add(
-                    new AssessmentResult(
-                            pkg,
-                            score,
-                            coverage,
-                            appResolved,
-                            appEligible,
-                            selfWeight,
-                            "Synthetic fixture only; awaiting Member 2 manifest correlation.",
-                            "Mock data only: not verified visibility, not proof of data access or"
-                                    + " transmission.",
-                            "demo-rules-v1"));
+            assessments.add(Rules.assess(app, apps, graph, "Synthetic fixture"));
         }
 
         ScanRecord record =
@@ -393,10 +334,6 @@ public class MockScanRepository implements ScanRepository, AppRepository {
             }
 
             List<VisibilityObservation> observations = new ArrayList<>();
-            Map<String, Set<String>> outgoing = new HashMap<>();
-            Map<String, Set<String>> incoming = new HashMap<>();
-            Map<String, VisibilityStatus> statuses = new HashMap<>();
-
             for (VisibilityCheckEntity v : dao.getVisibilityChecksForScan(scanId)) {
 
                 VisibilityStatus visibilityStatus;
@@ -414,20 +351,8 @@ public class MockScanRepository implements ScanRepository, AppRepository {
                                 visibilityStatus,
                                 v.method,
                                 v.reason));
-
-                statuses.put(
-                        GraphResult.pairKey(v.sourcePackage, v.targetPackage), visibilityStatus);
-
-                if (visibilityStatus == VisibilityStatus.VISIBLE) {
-                    outgoing.computeIfAbsent(v.sourcePackage, k -> new HashSet<>())
-                            .add(v.targetPackage);
-
-                    incoming.computeIfAbsent(v.targetPackage, k -> new HashSet<>())
-                            .add(v.sourcePackage);
-                }
             }
-
-            GraphResult graph = new GraphResult(outgoing, incoming, statuses);
+            GraphResult graph = Rules.build(observations);
 
             List<ManifestEvidence> evidence = new ArrayList<>();
             for (EvidenceEntity e : dao.getEvidenceForScan(scanId)) {

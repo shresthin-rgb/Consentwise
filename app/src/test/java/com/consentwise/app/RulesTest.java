@@ -54,7 +54,7 @@ public class RulesTest {
 
     @Test
     public void reference() {
-        assertEquals(88.24, score(NOT_VISIBLE).getScore(), .005);
+        assertEquals(80.0, score(NOT_VISIBLE).getScore(), .005);
     }
 
     @Test
@@ -78,14 +78,16 @@ public class RulesTest {
     }
 
     @Test
-    public void noWeights() {
-        assertNull(
+    public void unknownIncluded() {
+        assertEquals(
+                100.0,
                 Rules.assess(
                                 a,
                                 List.of(a, app("b", "Unknown")),
                                 Rules.build(List.of(edge("a", "b", VISIBLE))),
                                 "")
-                        .getScore());
+                        .getScore(),
+                0);
     }
 
     @Test

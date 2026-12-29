@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.consentwise.app.R;
+import com.consentwise.app.assessment.Exposure;
 import com.consentwise.app.model.AppInfo;
 import com.consentwise.app.model.AssessmentResult;
 import com.consentwise.app.model.PermissionInfo;
@@ -142,16 +143,17 @@ public class AppDetailsFragment extends Fragment {
             }
         }
         if (assessment != null) {
-            String scoreStr =
-                    assessment.getScore() != null
-                            ? String.format(Locale.US, "%.1f%%", assessment.getScore())
-                            : "Unavailable (0 resolved weighted targets)";
+            boolean current = Exposure.VERSION.equals(assessment.getRulesVersion());
             tvExposure.setText(
-                    "Weighted Exposure: " + scoreStr + " | " + assessment.getEvidenceSummary());
-
+                    (current ? "Outgoing visibility: " : "Legacy weighted score: ")
+                            + (assessment.getScore() == null
+                                    ? "Unavailable"
+                                    : Exposure.percent(assessment.getScore()))
+                            + "\n"
+                            + assessment.getEvidenceSummary());
             tvCaveats.setText("Caveats: " + assessment.getCaveats());
         } else {
-            tvExposure.setText("Weighted Exposure: Unavailable");
+            tvExposure.setText("Visibility unavailable");
             tvCaveats.setText("Caveats: No assessment recorded yet.");
         }
 

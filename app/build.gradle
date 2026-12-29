@@ -10,8 +10,8 @@ android {
         applicationId "com.consentwise.app"
         minSdk 33
         targetSdk 34
-        versionCode 3
-        versionName "2.0-local"
+        versionCode 4
+        versionName "2.1-local"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
