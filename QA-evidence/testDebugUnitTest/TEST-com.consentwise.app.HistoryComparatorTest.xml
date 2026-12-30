@@ -1,6 +1,0 @@
-<testsuite name="com.consentwise.app.HistoryComparatorTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-28T09:58:37" time="0.016">
-  <properties />
-  <testcase name="comparesVisibilityTransitionsAccurately" classname="com.consentwise.app.HistoryComparatorTest" time="0.016" />
-  <system-out />
-  <system-err />
-</testsuite>

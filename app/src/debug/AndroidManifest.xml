@@ -1,1 +1,0 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"><queries><package android:name="com.example.cwsource"/><package android:name="com.example.cwtarget"/><package android:name="com.example.cwintent"/><package android:name="com.example.cwprovider"/><package android:name="com.example.cwbaseline"/></queries></manifest>
