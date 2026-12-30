@@ -20,6 +20,15 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+          # Fictional emulator packages only. Never install or redistribute Zomato.
+          sed -i 's/CW ${applicationId}/@string\/demo_name/' lab/src/main/AndroidManifest.xml
+          for flavor in baseline updated receiverApp; do
+            label="Zomato (demo)"
+            if [ "$flavor" = receiverApp ]; then label="Maps (demo)"; fi
+            mkdir -p "lab/src/$flavor/res/values"
+            echo "<resources><string name=\"demo_name\">$label</string></resources>" > "lab/src/$flavor/res/values/demo.xml"
+          done
+          sed -i 's/android.permission.CAMERA/android.permission.ACCESS_COARSE_LOCATION/' lab/src/updated/AndroidManifest.xml
           bash gradlew :app:assembleDebug :lab:assembleReceiverAppDebug :lab:assembleBaselineDebug :lab:assembleUpdatedDebug
           cat > capture.py <<'PY'
           import subprocess as sp, time, re,xml.etree.ElementTree as ET,os
@@ -50,10 +59,10 @@ jobs:
           def select():
            tap('nav_dashboard')
            tap('search')
-           sh('input text cwbaseline')
+           sh('input text zomato')
            time.sleep(1)
            if b'mInputShown=true' in sh('dumpsys input_method'):back()
-           tap('tv_app_label');time.sleep(5)
+           shot('search');tap('tv_app_label');time.sleep(5)
           def up():
            sh('input swipe 335 900 335 300 480');time.sleep(1)
           os.mkdir('demo')
@@ -68,16 +77,14 @@ jobs:
           adb('install','-r','lab/build/outputs/apk/updated/debug/lab-updated-debug.apk')
           go();time.sleep(9);tap('nav_details');tap('rescan');time.sleep(6);shot('details')
           up();shot('categories');up();shot('permissions')
-          tap('Camera');shot('expanded')
+          tap('location');shot('expanded')
           if any(x.get('text') in ['OK','Close'] for x in nodes()):back()
           tap('nav_graph');tap('btn_filter_outgoing');shot('graph')
           tap('btn_filter_incoming');shot('incoming')
           tap('nav_history');shot('history')
           tap('saved_scans');shot('saved');back()
           tap('manifest_log');shot('changes')
-          tap('cwbaseline');shot('event')
-          back();back();tap('nav_dashboard');tap('reports');tap('Installed apps');shot('reports')
-          tap('cwbaseline');shot('manifest')
+          tap('Zomato');shot('event')
           PY
       - uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -94,7 +101,7 @@ jobs:
       - name: Export emulator frames for the slide editor
         if: always()
         run: |
-          for f in demo/*.png; do
+          for f in demo/{search,before,details,expanded,graph,incoming,history,event}.png; do
             echo "FRAME $f"
             base64 -w 4000 "$f"
             echo "END_FRAME"
