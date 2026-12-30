@@ -1,0 +1,101 @@
+name: Capture ConsentWise demo on a clean emulator
+on:
+  push:
+    branches: [docs/consentwise-demo-capture]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          bash gradlew :app:assembleDebug :lab:assembleReceiverAppDebug :lab:assembleBaselineDebug :lab:assembleUpdatedDebug
+          cat > capture.py <<'PY'
+          import subprocess as sp, time, re,xml.etree.ElementTree as ET,os
+          def adb(*args):
+           return sp.check_output(['adb',*args],timeout=45)
+          def sh(s):
+           return adb('shell',s)
+          def go():
+           sh('am start -W -n com.consentwise.app/.ui.MainActivity')
+          def nodes():
+           sh('uiautomator dump /sdcard/demo.xml')
+           return list(ET.fromstring(adb('exec-out','cat','/sdcard/demo.xml')).iter('node'))
+          def tap(key):
+           for a in nodes():
+            r=a.get('resource-id','').split('/')[-1]
+            if key==r or key.lower() in a.get('text','').lower():
+             x,y,z,w=map(int,re.findall(r'\d+',a.get('bounds')))
+             sh('input tap %s %s'%((x+z)//2,(y+w)//2));time.sleep(1)
+             return True
+           print('missing',key)
+           return False
+          def shot(name):
+           time.sleep(1)
+           print(name,[a.get('text')[:90] for a in nodes() if a.get('text')][:30],flush=True)
+           open('demo/'+name+'.png','wb').write(adb('exec-out','screencap','-p'))
+          def back():
+           sh('input keyevent 4');time.sleep(1)
+          def select():
+           tap('nav_dashboard')
+           tap('search')
+           sh('input text cwbaseline')
+           time.sleep(1)
+           if b'mInputShown=true' in sh('dumpsys input_method'):back()
+           tap('tv_app_label');time.sleep(5)
+          def up():
+           sh('input swipe 335 900 335 300 480');time.sleep(1)
+          os.mkdir('demo')
+          sh('wm size 600x1200');sh('wm density 240');time.sleep(3)
+          for f in ['receiverApp','baseline']:
+           adb('install','lab/build/outputs/apk/'+f+'/debug/lab-'+f+'-debug.apk')
+          adb('install','app/build/outputs/apk/debug/app-debug.apk')
+          go();time.sleep(10);shot('home')
+          tap('reports');shot('menu');tap('Background checks');shot('settings');back()
+          select();shot('before')
+          sh('input keyevent 3')
+          adb('install','-r','lab/build/outputs/apk/updated/debug/lab-updated-debug.apk')
+          go();time.sleep(9);tap('nav_details');tap('rescan');time.sleep(6);shot('details')
+          up();shot('categories');up();shot('permissions')
+          tap('Camera');shot('expanded')
+          if any(x.get('text') in ['OK','Close'] for x in nodes()):back()
+          tap('nav_graph');tap('btn_filter_outgoing');shot('graph')
+          tap('btn_filter_incoming');shot('incoming')
+          tap('nav_history');shot('history')
+          tap('saved_scans');shot('saved');back()
+          tap('manifest_log');shot('changes')
+          tap('cwbaseline');shot('event')
+          back();back();tap('nav_dashboard');tap('reports');tap('Installed apps');shot('reports')
+          tap('cwbaseline');shot('manifest')
+          PY
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          disable-animations: true
+          script: python3 capture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-screens
+          path: demo/*.png
+          retention-days: 2
+      - name: Export emulator frames for the slide editor
+        if: always()
+        run: |
+          for f in demo/*.png; do
+            echo "FRAME $f"
+            base64 -w 4000 "$f"
+            echo "END_FRAME"
+          done
