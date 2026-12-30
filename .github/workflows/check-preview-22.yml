@@ -1,0 +1,18 @@
+name: Verify public Android download
+on:
+  push:
+    branches: [android-preview-2-2]
+    paths: ['.github/workflows/check-preview-22.yml']
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          base=https://github.com/shresthin-rgb/Consentwise/releases/download/v2.2-preview
+          for file in SHA256SUMS.txt ConsentWise-2.2-preview.apk; do
+            curl --retry 3 -fsSL "$base/$file" -o "$file"
+          done
+          sha256sum -c SHA256SUMS.txt
+          sha256sum ConsentWise-2.2-preview.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify ConsentWise-2.2-preview.apk
